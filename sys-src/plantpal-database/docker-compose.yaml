@@ -1,0 +1,26 @@
+services:
+  mysql:
+    dns:
+     - 192.168.178.1
+    hostname: plantpaldb
+    container_name: plantpaldb
+    restart: always
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: 'AKISszf1rAzf!'
+    ports:
+     - "3306:3306"
+    networks:
+     plantpalnet:
+      ipv4_address: '192.168.177.2'
+    volumes:
+     - /volume1/docker/plantpaldb:/var/lib/mysql
+     - /volume1/docker/plantpaldbdump:/docker-entrypoint-initdb.d/dump.sql
+
+networks:
+  plantpalnet:
+    driver: bridge
+    ipam:
+     config:
+       - subnet: 192.168.177.0/24
+         gateway: 192.168.177.1
