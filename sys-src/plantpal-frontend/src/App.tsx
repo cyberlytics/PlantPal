@@ -14,7 +14,16 @@ function App() {
 
   return (
     <>
-  
+    <div id='layoutGrid'>
+      <div id='topGrid'>
+          <NavBox/>
+          <div id='canvasBox'>
+            
+          </div>
+          <div id='cardBox'></div>
+      </div>
+      <div id='plantsBox'></div>
+    </div>
       
     </>
   )

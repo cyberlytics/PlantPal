@@ -1,3 +1,46 @@
+#root {
+  margin: 0 0;
+  padding: 0rem;
+  text-align: center;
+}
+
+#layoutGrid {
+  display: grid;
+  grid-template-rows: 70vh 30vh; /* Zwei Zeilen */
+  gap: 0.5rem;
+  height: 100vh;
+  width: 100vw;
+
+}
+
+
+#topGrid {
+  display: grid;
+  grid-template-columns: 1fr 4fr 3fr; 
+  gap: 0.5rem; 
+  height: 70vh; 
+  width: 100vw;
+}
+
+#navBox {
+  background-color: lightblue;
+}
+
+#canvasBox {
+  background-color: lightgreen;
+}
+
+#cardBox {
+  background-color: lightcoral;
+}
+
+#plantsBox{
+  background-color: lightgray;
+  width: 100%;
+  height: 100%;
+
+}
+
 .logo {
   height: 6em;
   padding: 1.5em;
