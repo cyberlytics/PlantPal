@@ -1,7 +1,48 @@
-import React from "react";
+import React, { useRef, useEffect, useState } from "react";
+import {Garden} from "./Garden.ts";
 import "./CanvasBeet.css";
 
 const CanvasBeet: React.FC = () => {
+    const canvasRef = useRef<HTMLCanvasElement | null>(null);
+    const [garden, setGarden] = useState<Garden | null>(null);
+
+    //default Anzahl Spalten
+    const default_columns: number = 5
+
+    useEffect(() => {
+        if (canvasRef.current) {
+            const g = new Garden(canvasRef.current, default_columns);
+            setGarden(g);
+        }
+    }, []);
+    const resize = () => {
+        //ansonsten fehlermeldung garden possibly null
+        if(garden)
+        {
+        const colInput = document.getElementById("input_col") as HTMLInputElement;
+        const scaleX = document.getElementById("scale_X") as HTMLInputElement;
+        const scaleY = document.getElementById("scale_Y") as HTMLInputElement;
+
+        const col = parseInt(colInput.value);
+        const x = parseInt(scaleX.value);
+        const y = parseInt(scaleY.value);
+
+        let ratio_multiplicator_x = x / y;
+        /**
+         * Hier evtl noch was besseres Implementieren das wir dann den default wert von Höhe kleiner machen.
+         */
+        if (ratio_multiplicator_x > 3)
+        {
+            ratio_multiplicator_x = 3;
+        }
+        if (ratio_multiplicator_x < 0.6)
+        {
+            ratio_multiplicator_x = 0.6;
+        }
+
+            garden.update(col, ratio_multiplicator_x);
+        }
+    };
     return (
         <div id="canvaBox">
             <div id="settings"></div>
@@ -26,9 +67,9 @@ const CanvasBeet: React.FC = () => {
                 </label>
             </fieldset>
 
-            <button id="apply">Übernehmen</button>
+            <button id="apply" onClick={resize}>Übernehmen</button>
 
-            <canvas id="mainCanvas" width="500" height="500"></canvas>
+            <canvas ref ={canvasRef} id="mainCanvas" width="500" height="500"></canvas>
         </div>
     );
 };
