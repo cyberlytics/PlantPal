@@ -2,7 +2,7 @@ from sqlalchemy import Boolean, Column, Integer, String
 from .database import Base
 class Plant(Base):
     __tablename__ = 'plant'
-    id = Column(Integer, primary_key = True, index = True)
+    plant_ID = Column(Integer, primary_key = True, index = True)
     plant_name = Column(String(100), unique = True, nullable=False)
     plant_time_start = (Column(Integer))
     plant_time_end = (Column(Integer))
@@ -12,3 +12,8 @@ class Plant(Base):
     ferilizer_type = Column(String(100))
     ferilizer_frequency_week = (Column(Integer))
     neophyt = (Column(Boolean))
+
+class garden(Base):
+    __tablename__ = 'garden'
+    garden_ID = Column(Integer, primary_key = True, index = True)
+    garden_type = plant_name = Column(String(100), unique = True, nullable=False)
