@@ -1,0 +1,73 @@
+import React from "react";
+import "./Card.css";
+
+type Benefit = {
+  label: string;
+  color: string; 
+};
+
+type CardProps = {
+  title: string;
+  timelineMonths: string[];
+  timelineActive: boolean[]; // true = gelb, false = grau
+  sections: { label: string; content: string }[];
+  benefits: Benefit[];
+  onPlant?: () => void;
+};
+
+export const Card: React.FC<CardProps> = ({
+  title,
+  timelineMonths,
+  timelineActive,
+  sections,
+  benefits,
+  onPlant,
+}) => {
+  return (
+    <div className="card-container">
+      <div className="card-content">
+        <h2 className="card-title">{title}</h2>
+      
+        <div className="card-progress-dots">
+          <span className="dot active"></span>
+          <span className="dot"></span>
+          <span className="dot"></span>
+        </div>
+        <div className="card-timeline">
+          {timelineMonths.map((month, i) => (
+            <div key={i} className="card-timeline-col">
+              <div
+                className="timeline-oval"
+                style={{
+                  background: timelineActive[i] ? "#f5d266" : "#eee",
+                }}
+              ></div>
+              <span className="timeline-month">{month}</span>
+            </div>
+          ))}
+        </div>
+        {sections.map((section, idx) => (
+          <div className="card-section" key={idx}>
+            <b>{section.label}</b> {section.content}
+          </div>
+        ))}
+        <div className="card-section">
+          <b>Profitiert von:</b>
+          <div className="card-benefits">
+            {benefits.map((b, idx) => (
+              <span
+                key={idx}
+                className={`benefit benefit-${b.color}`}
+              >
+                {b.label}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="card-actions">
+          <button className="plant-btn" onClick={onPlant}>Plant</button>
+        </div>
+      </div>
+    </div>
+  );
+};
