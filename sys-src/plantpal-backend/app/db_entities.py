@@ -1,5 +1,5 @@
 from sqlalchemy import Boolean, Column, Integer, String
-from .database import Base
+from database import Base
 
 class Plant(Base):
     __tablename__ = 'plant'
@@ -19,7 +19,7 @@ class Plant(Base):
 class garden(Base):
     __tablename__ = 'garden'
     garden_ID = Column(Integer, primary_key = True, index = True)
-    garden_type = plant_name = Column(String(100), unique = True, nullable=False)
+    garden_type = Column(String(100), unique = True, nullable=False)
 
 #falls wir tabelle so benutzen wollen
 class mixed_culture (Base):

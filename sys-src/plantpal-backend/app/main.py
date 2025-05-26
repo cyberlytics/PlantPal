@@ -4,6 +4,7 @@ from typing import Annotated
 import db_entities
 from database import engine, DBSession
 from sqlalchemy.orm import Session
+import cryptography
 
 app = FastAPI()
 db_entities.Base.metadata.create_all(bind=engine)
@@ -19,3 +20,17 @@ def get_db():
         db.close()
 
 db_dependency = Annotated[Session, Depends(get_db)]
+
+@app.get("/plant/{plant_id}", status_code=status.HTTP_200_OK)
+async def read_plant(plant_id: int, db: db_dependency):
+    plant = db.query(db_entities.Plant).filter(db_entities.Plant.plant_ID==plant_id).first()
+    if plant is None:
+        raise HTTPException(status_code=404, detail='Plant not found')
+    return plant
+
+@app.get("/plants", status_code=status.HTTP_200_OK)
+async def read_plant(db: db_dependency):
+    plants = db.query(db_entities.Plant).all()
+    if plants is None:
+        raise HTTPException(status_code=404, detail='No Plants in Database')
+    return plants
