@@ -2,13 +2,20 @@
 CREATE DATABASE IF NOT EXISTS plantpaldb;
 USE plantpaldb;
 
---Create Read-Only User (Service-User)
-CREATE USER 'serviceuser'@'192.168.177.2' IDENTIFIED BY 'AUsbHuw1Dz!';
+-- Create Read-Only User (Service-User)
+CREATE USER 'serviceuser'@'localhost' IDENTIFIED BY 'AUsbHuw1Dz!';
 
 -- Privileges
-GRANT SELECT ON plantpaldb TO serviceuser;
+GRANT SELECT ON plantpaldb.* TO 'serviceuser'@'localhost';
 
---for admin task use root (pw -> kanboard)
+-- for admin task use root (pw -> kanboard)
+
+-- Table: garden
+
+CREATE TABLE garden (
+    garden_ID INT AUTO_INCREMENT PRIMARY KEY,
+    garden_type VARCHAR (100) UNIQUE NOT NULL
+);
 
 -- Table: plant
 CREATE TABLE plant (
@@ -20,17 +27,11 @@ CREATE TABLE plant (
     harvest_time_end INT,
     watering_frequency_day INT, -- water every ... days    
     ferilizer_type VARCHAR (100),
-    ferilizer_frequency_week INT, --fertilze every ... week
+    ferilizer_frequency_week INT, -- fertilze every ... week
     neophyt BOOLEAN,
     FOREIGN KEY (garden_type) REFERENCES garden(garden_ID)
 );
 
---Table: garden
-
-CREATE TABLE garden (
-    garden_ID INT AUTO_INCREMENT PRIMARY KEY,
-    garden_type VARCHAR (100) UNIQUE NOT NULL
-)
 
 
 -- Table: mapping 
