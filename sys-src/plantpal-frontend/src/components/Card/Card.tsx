@@ -3,7 +3,7 @@ import "./Card.css";
 
 type Benefit = {
   label: string;
-  color: "red" | "green" | "blue";
+  color: string; 
 };
 
 type CardProps = {
