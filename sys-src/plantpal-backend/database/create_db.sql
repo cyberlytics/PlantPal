@@ -36,12 +36,13 @@ CREATE TABLE garden (
 -- Table: mapping 
 
 CREATE TABLE mixed_culture (
+    mixed_culture_ID INT AUTO_INCREMENT PRIMARY KEY,
     influencer_plant_ID INT,
     influenced_plant_ID INT,
-    influence SMALLINT NOT NULL CHECK (influence IN (-1, 0, 1)),
-    PRIMARY KEY (influencer_plant_ID, influenced_plant_ID),
+    influence SMALLINT NOT NULL,
     FOREIGN KEY (influencer_plant_ID) REFERENCES plant(plant_ID),
-    FOREIGN KEY (influenced_plant_ID) REFERENCES plant(plant_ID)
+    FOREIGN KEY (influenced_plant_ID) REFERENCES plant(plant_ID),
+    CHECK (influence IN (-1, 0, 1)),
 );
 
 
@@ -77,7 +78,7 @@ VALUES ("Auberginen", NULL, NULL, 8, 10, NULL, NULL, NULL, NULL, NULL),
 ("Kopfsalat", NULL, NULL, 6, 10, NULL, NULL, NULL, NULL, NULL),
 ("Mangold", NULL, NULL, 7, 10, NULL, NULL, NULL, NULL, NULL),
 ("Lauch", NULL, NULL, 7, 2, NULL, NULL, NULL, NULL, NULL),
-("Nüsslisalat", NULL, 7, 4, NULL, NULL, NULL, NULL, NULL, NULL),
+("Feldsalat", NULL, 7, 4, NULL, NULL, NULL, NULL, NULL, NULL),
 ("Paprika", NULL, NULL, 6, 10, NULL, NULL, NULL, NULL, NULL),
 ("Petersilie", NULL, NULL, 3, 10, NULL, NULL, NULL, NULL, NULL),
 ("Radieschen", NULL, NULL, 4, 10, NULL, NULL, NULL, NULL, NULL),
