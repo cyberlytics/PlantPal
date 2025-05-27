@@ -21,6 +21,9 @@ def get_db():
 
 db_dependency = Annotated[Session, Depends(get_db)]
 
+# cd .\sys-src\plantpal-backend\app\
+# uvicorn main:app --reload
+
 @app.get("/plant/{plant_id}", status_code=status.HTTP_200_OK)
 async def read_plant(plant_id: int, db: db_dependency):
     plant = db.query(db_entities.Plant).filter(db_entities.Plant.plant_ID==plant_id).first()
