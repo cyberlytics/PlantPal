@@ -32,16 +32,14 @@ function App() {
         <div id='topGrid'>
           <NavBox/>
           <div id='canvasBox'>
-          <CanvasBeet />
+            <CanvasBeet />
           </div>
           <div id='cardBox'>
             <Card {...PlantsData[selectedPlantId]}/> 
-            </div>
-      </div>
-      <div id='plantsBox'>
+          </div>
+        </div>
         <PlantList plantList={PlantsList} setSelectedPlantId={setSelectedPlantId}/>
       </div>
-    </div>
       
     </>
   )

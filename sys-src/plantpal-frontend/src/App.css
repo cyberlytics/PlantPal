@@ -22,10 +22,6 @@
   width: 100vw;
 }
 
-#navBox {
-  background-color: lightblue;
-}
-
 #canvasBox {
   background-color: lightgreen;
 }
@@ -34,12 +30,7 @@
   background-color: lightcoral;
 }
 
-#plantsBox{
-  background-color: lightgray;
-  width: 100%;
-  height: 100%;
 
-}
 
 .logo {
   height: 6em;

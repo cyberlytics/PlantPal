@@ -23,13 +23,16 @@ export const PlantList: React.FC<PlantsListProbs> = ({plantList,setSelectedPlant
   }
   return (
     <>
-    <div id= "PlantListWrapper" className="basicPadding">
-        {plantList.map((Plant, idx) => (
-            <div className={`btn bg-${Plant.supportColor}`} key={idx} onClick={() => clickPlant(Plant.plantID)}>
-                <b>{Plant.plantName}</b>
-            </div>
-        ))}
+    <div id="plantsListBox">
+      <div id= "PlantListWrapper" className="basicPadding">
+          {plantList.map((Plant, idx) => (
+              <div className={`btn bg-${Plant.supportColor}`} key={idx} onClick={() => clickPlant(Plant.plantID)}>
+                  <b>{Plant.plantName}</b>
+              </div>
+          ))}
+      </div>
     </div>
+    
     
     </>
   );

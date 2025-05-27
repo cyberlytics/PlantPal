@@ -1,3 +1,7 @@
+#navBox {
+    background-color: lightblue;
+}
+
 .beetButton{
     background-color: var(--red);
     font-weight: 700;
