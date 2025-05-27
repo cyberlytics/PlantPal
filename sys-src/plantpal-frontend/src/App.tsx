@@ -34,9 +34,7 @@ function App() {
           <div id='canvasBox'>
             <CanvasBeet />
           </div>
-          <div id='cardBox'>
-            <Card {...PlantsData[selectedPlantId]}/> 
-          </div>
+          <Card {...PlantsData[selectedPlantId]}/> 
         </div>
         <PlantList plantList={PlantsList} setSelectedPlantId={setSelectedPlantId}/>
       </div>

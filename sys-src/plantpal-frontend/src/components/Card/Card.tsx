@@ -28,48 +28,50 @@ export const Card: React.FC<PlantData> = ({
   onPlant,
 }) => {
   return (
-    <div className="card-container">
-      <div className="card-content">
-        <h2 className="card-title">{title}</h2>
-      
-        <div className="card-progress-dots">
-          <span className="dot active"></span>
-          <span className="dot"></span>
-          <span className="dot"></span>
-        </div>
-        <div className="card-timeline">
-          {timelineMonths.map((month, i) => (
-            <div key={i} className="card-timeline-col">
-              <div
-                className="timeline-oval"
-                style={{
-                  background: timelineActive[i] ? "#f5d266" : "#eee",
-                }}
-              ></div>
-              <span className="timeline-month">{month}</span>
-            </div>
-          ))}
-        </div>
-        {sections.map((section, idx) => (
-          <div className="card-section" key={idx}>
-            <b>{section.label}</b> {section.content}
+    <div id="cardBox">
+      <div className="card-container">
+        <div className="card-content">
+          <h2 className="card-title">{title}</h2>
+        
+          <div className="card-progress-dots">
+            <span className="dot active"></span>
+            <span className="dot"></span>
+            <span className="dot"></span>
           </div>
-        ))}
-        <div className="card-section">
-          <b>Profitiert von:</b>
-          <div className="card-benefits">
-            {benefits.map((b, idx) => (
-              <span
-                key={idx}
-                className={`benefit benefit-${b.color}`}
-              >
-                {b.label}
-              </span>
+          <div className="card-timeline">
+            {timelineMonths.map((month, i) => (
+              <div key={i} className="card-timeline-col">
+                <div
+                  className="timeline-oval"
+                  style={{
+                    background: timelineActive[i] ? "#f5d266" : "#eee",
+                  }}
+                ></div>
+                <span className="timeline-month">{month}</span>
+              </div>
             ))}
           </div>
-        </div>
-        <div className="card-actions">
-          <button className="plant-btn" onClick={onPlant}>Plant</button>
+          {sections.map((section, idx) => (
+            <div className="card-section" key={idx}>
+              <b>{section.label}</b> {section.content}
+            </div>
+          ))}
+          <div className="card-section">
+            <b>Profitiert von:</b>
+            <div className="card-benefits">
+              {benefits.map((b, idx) => (
+                <span
+                  key={idx}
+                  className={`benefit benefit-${b.color}`}
+                >
+                  {b.label}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="card-actions">
+            <button className="plant-btn" onClick={onPlant}>Plant</button>
+          </div>
         </div>
       </div>
     </div>
