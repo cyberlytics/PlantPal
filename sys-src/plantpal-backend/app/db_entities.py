@@ -13,8 +13,7 @@ class Plant(Base):
     ferilizer_type = Column(String(100))
     ferilizer_frequency_week = (Column(Integer))
     neophyt = (Column(Boolean))
-    garden_type = Column(Integer, ForeignKey('garden.id'))
-    garden = relationship('garden')
+    garden_type = Column(Integer)
 
 class garden(Base):
     __tablename__ = 'garden'
@@ -24,11 +23,7 @@ class garden(Base):
 #falls wir tabelle so benutzen wollen
 class mixed_culture (Base):
     __tablename__ = 'mixed_culture'
-    __table_args__ = (
-        CheckConstraint('influence IN (-1, 0, 1)'),
-    )
     mixed_culture_ID = Column(Integer, primary_key = True, index = True)
-    influence = Column(SmallInteger, nullable=False)
-    influencer_plant_ID = Column(Integer, ForeignKey('plant.plant_ID'))
-    influenced_plant_ID = Column(Integer, ForeignKey('plant.plant_ID'))
-    plant = relationship('plant')
+    influence = Column(Integer, nullable=False)
+    influencer_plant_ID = Column(Integer)
+    influenced_plant_ID = Column(Integer)

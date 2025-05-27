@@ -29,6 +29,7 @@ CREATE TABLE plant (
     ferilizer_type VARCHAR (100),
     ferilizer_frequency_week INT, -- fertilze every ... week
     neophyt BOOLEAN,
+    garden_type INT,
     FOREIGN KEY (garden_type) REFERENCES garden(garden_ID)
 );
 
@@ -43,7 +44,7 @@ CREATE TABLE mixed_culture (
     influence SMALLINT NOT NULL,
     FOREIGN KEY (influencer_plant_ID) REFERENCES plant(plant_ID),
     FOREIGN KEY (influenced_plant_ID) REFERENCES plant(plant_ID),
-    CHECK (influence IN (-1, 0, 1)),
+    CHECK (influence IN (-1, 0, 1))
 );
 
 
@@ -61,12 +62,12 @@ VALUES ("Hochbeet"),
 
 -- Insert plants
 INSERT INTO plant (plant_name, plant_time_start, plant_time_end, harvest_time_start,
-harvest_time_end, watering_frequency_day, ferilizer_type, ferilizer_frequency_week, neophyt, garden_type);)
+harvest_time_end, watering_frequency_day, ferilizer_type, ferilizer_frequency_week, neophyt, garden_type)
 VALUES ("Auberginen", NULL, NULL, 8, 10, NULL, NULL, NULL, NULL, NULL),
 ("Artischocke", NULL, NULL, 8, 10, NULL, NULL, NULL, NULL, NULL),
 ("Buschbohnen", NULL, NULL, 7, 10, NULL, NULL, NULL, NULL, NULL),
 ("Zuckerhut", NULL, NULL, 7, 10, NULL, NULL, NULL, NULL, NULL),
-("Endivien", NULL, NULL, 7, 10, NULL, NULL, NULL, NULL, NULL, NULL),
+("Endivien", NULL, NULL, 7, 10, NULL, NULL, NULL, NULL, NULL),
 ("Erbsen", NULL, NULL, 6, 7, NULL, NULL, NULL, NULL, NULL),
 ("Erdbeeren", NULL, NULL, 5, 8, NULL, NULL, NULL, NULL, NULL),
 ("Fenchel", NULL, NULL, 7, 10, NULL, NULL, NULL, NULL, NULL),
@@ -205,7 +206,7 @@ VALUES (1, 1, 0), (1, 2, 0),
 (29, 9, 0), (29, 10, 1), (29, 11, -1), (29, 12, 0), (29, 13, 0), (29, 14, 0), (29, 15, 1), (29, 16, 0),
 (29, 17, 0), (29, 18, 0), (29, 19, 0), (29, 20, 0), (29, 21, 0), (29, 22, 1), (29, 23, 0), (29, 24, 1),
 (29, 25, 0), (29, 26, 1), (29, 27, 1), (29, 28, 1), (29, 29, 0), (29, 30, 1), (30, 1, 0), (30, 2, 0),
-(30, 3, -1), (30, 4, 0), (30, 5, 0), (30, 6,a -1), (30, 7, 1), (30, 8, 0), (30, 9, 1), (30, 10, 1),
+(30, 3, -1), (30, 4, 0), (30, 5, 0), (30, 6, -1), (30, 7, 1), (30, 8, 0), (30, 9, 1), (30, 10, 1),
 (30, 11, 0), (30, 12, 1), (30, 13, -1), (30, 14, -1), (30, 15, 1), (30, 16, 0), (30, 17, -1), (30, 18, 1),
 (30, 19, 0), (30, 20, 0), (30, 21, -1), (30, 22, 1), (30, 23, 1), (30, 24, 0), (30, 25, -1), (30, 26, 0),
 (30, 27, -1), (30, 28, 1), (30, 29, 1), (30, 30, 0);
