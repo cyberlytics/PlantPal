@@ -3,10 +3,10 @@ import "./Card.css";
 
 type Benefit = {
   label: string;
-  color: string; 
+  color: string;
 };
 
-type CardProps = {
+type PlantData = {
   title: string;
   timelineMonths: string[];
   timelineActive: boolean[]; // true = gelb, false = grau
@@ -15,7 +15,11 @@ type CardProps = {
   onPlant?: () => void;
 };
 
-export const Card: React.FC<CardProps> = ({
+export type PlantDataDict = {
+  [plantId: string]: PlantData;
+};
+
+export const Card: React.FC<PlantData> = ({
   title,
   timelineMonths,
   timelineActive,

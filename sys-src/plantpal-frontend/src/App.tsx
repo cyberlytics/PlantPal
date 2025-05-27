@@ -7,15 +7,25 @@ import { PlantList } from './components/PlantList/PlantList'
 import './App.css'
 
 //Dummies
-import ErbeereData from "./assets/dummyData/ErdbeereData.json"
-import PlantListDate from "./assets/dummyData/PlantList.json"
+import PlantsListImport from "./assets/dummyData/PlantsList.json"
+import PlantsDataImport from "./assets/dummyData/PlantsData.json" 
 
+//Types 
+import type { PlantDataDict } from './components/Card/Card.tsx';
+import type { PlantsList } from './components/PlantList/PlantList';
 
 
 
 function App() {
-  const [count, setCount] = useState(0)
-
+  /** https://react.dev/reference/react/useState
+   *  Hier müssen wir eienn Hook benutzen. 
+   *  Dann können wir später in der PlantList "selectedPlantId" ändern.
+   **/
+  const [selectedPlantId, setSelectedPlantId] = useState("1"); 
+ 
+  const PlantsData: PlantDataDict = PlantsDataImport
+  const PlantsList: PlantsList = PlantsListImport
+  
   return (
     <>
       <div id='layoutGrid'>
@@ -25,11 +35,11 @@ function App() {
           <CanvasBeet />
           </div>
           <div id='cardBox'>
-            <Card {...ErbeereData}/> 
+            <Card {...PlantsData[selectedPlantId]}/> 
             </div>
       </div>
       <div id='plantsBox'>
-        <PlantList {...PlantListDate}/>
+        <PlantList plantList={PlantsList} setSelectedPlantId={setSelectedPlantId}/>
       </div>
     </div>
       
