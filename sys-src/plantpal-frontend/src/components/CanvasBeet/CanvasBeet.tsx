@@ -44,7 +44,7 @@ const CanvasBeet: React.FC = () => {
         }
     };
     return (
-        <div id="canvaBox">
+        <div id="canvasBox">
             <div id="settings"></div>
             <h3>Settings</h3>
 

@@ -31,9 +31,7 @@ function App() {
       <div id='layoutGrid'>
         <div id='topGrid'>
           <NavBox/>
-          <div id='canvasBox'>
-            <CanvasBeet />
-          </div>
+          <CanvasBeet />
           <Card {...PlantsData[selectedPlantId]}/> 
         </div>
         <PlantList plantList={PlantsList} setSelectedPlantId={setSelectedPlantId}/>
