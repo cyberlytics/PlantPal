@@ -28,7 +28,7 @@ export const Card: React.FC<PlantData> = ({
   onPlant,
 }) => {
   return (
-    <div id="cardBox">
+    <div id="cardBox" className="basicPadding">
       <div className="card-container">
         <div className="card-content">
           <h2 className="card-title">{title}</h2>
