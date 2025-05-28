@@ -37,3 +37,7 @@ async def read_plant(db: db_dependency):
     if plants is None:
         raise HTTPException(status_code=404, detail='No Plants in Database')
     return plants
+
+@app.get(path= "/test", status_code=status.HTTP_200_OK)
+async def send_ok():
+    return ""
