@@ -1,4 +1,5 @@
-import { Plant } from "./Plant";
+import {Plant} from "./Plant";
+
 export class Garden{
     //Ein Beet auf dem Canvas
     private canvas: HTMLCanvasElement;
@@ -58,9 +59,7 @@ export class Garden{
         if (event.button === 0) {
             const rect = this.canvas.getBoundingClientRect();
             const x = event.clientX - rect.left;
-            const col = Math.floor(x / this.col_size_x);
-
-            this.patch_selected = col;
+            this.patch_selected = Math.floor(x / this.col_size_x);
             this.drawGarden();
         }
         else return
@@ -137,8 +136,7 @@ export class Garden{
     public plantInSelectedPatch(id: number): void {
         if (this.patch_selected === null) return;
         const col = this.patch_selected;
-        const plant = new Plant(id, col, 0, 1);
-        this.content_matrix[col][0] = plant;
+        this.content_matrix[col][0] = new Plant(id, col, 0, 1);
         this.drawGarden();
     }
 
