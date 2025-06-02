@@ -16,6 +16,12 @@ class TestLocalFastAPI(unittest.TestCase):
         self.connection.request("GET", "/plants")
         self.assertEqual(self.connection.getresponse().status, 200)
         self.connection.close()
+    def test_count_plants_length(self):
+        self.connection.request("GET", "/plants")
+        response = self.connection.getresponse()
+        self.assertEqual(response.status, 200)
+        print(len(response.read()))
+        self.connection.close()
 
 if __name__ == '__main__':
     unittest.main()
