@@ -12,7 +12,7 @@ services:
      - "3306:3306"
     networks:
      plantpalnet:
-      ipv4_address: '192.168.177.2'
+      ipv4_address: '10.124.124.2'
     volumes:
      - /volume1/docker/plantpaldb:/var/lib/mysql
      - /volume1/docker/plantpaldbdump:/docker-entrypoint-initdb.d/dump.sql
@@ -22,5 +22,5 @@ networks:
     driver: bridge
     ipam:
      config:
-       - subnet: 192.168.177.0/24
-         gateway: 192.168.177.1
+       - subnet: 10.124.124.0/24
+         gateway: 10.124.124.1
