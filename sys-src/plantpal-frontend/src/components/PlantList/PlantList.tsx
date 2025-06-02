@@ -4,7 +4,10 @@ import "./PlantList.css";
 type Plant = {
   plantID: string;
   plantName: string;
-  supportColor: string;
+  good: string;
+  neutral: string;
+  bad: string;
+
 };
 
 
@@ -18,15 +21,18 @@ export type PlantsListProbs = {
 
 
 export const PlantList: React.FC<PlantsListProbs> = ({plantList,setSelectedPlantId }) => {
-  function clickPlant(id:string){
-    setSelectedPlantId(id);
+  function getSupportColor(plant: Plant): string {
+      if (plant.good == "1") return "green";
+      if (plant.neutral == "1") return "gray";
+      if (plant.bad == "1") return "red";
+      return "gray";
   }
   return (
     <>
     <div id="plantsListBox" className="basicPadding">
       <div id= "PlantListWrapper">
           {plantList.map((Plant, idx) => (
-              <div className={`btn bg-${Plant.supportColor}`} key={idx} onClick={() => clickPlant(Plant.plantID)}>
+              <div className={`btn bg-${getSupportColor(Plant)}`} key={idx} onClick={() => setSelectedPlantId(Plant.plantID)}>
                   <b>{Plant.plantName}</b>
               </div>
           ))}

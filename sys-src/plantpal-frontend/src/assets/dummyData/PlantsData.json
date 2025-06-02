@@ -11,9 +11,8 @@
         { "label": "Mehrjährig:", "content": "Winterharte Staude, Rückschnitt alter Blätter nach Ernte empfohlen." }
       ],
       "benefits": [
-        { "label": "Lavendel", "color": "red" },
-        { "label": "Dill", "color": "green" },
-        { "label": "Ringelblume", "color": "blue" }
+        { "plantID": "1", "label": "Basilikum"},
+        { "plantID": "2", "label": "Knoblauch"}
       ]
     },
     "2": {
@@ -28,9 +27,8 @@
         { "label": "Hinweis:", "content": "Regenschutz sinnvoll" }
       ],
       "benefits": [
-        { "label": "Basilikum", "color": "green" },
-        { "label": "Knoblauch", "color": "red" }
+        { "plantID": "1", "label": "Basilikum"},
+        { "plantID": "2", "label": "Knoblauch"}
       ]
     }
 }
-  

@@ -11,8 +11,12 @@ import PlantsListImport from "./assets/dummyData/PlantsList.json"
 import PlantsDataImport from "./assets/dummyData/PlantsData.json" 
 
 //Types 
-import type { PlantDataDict } from './components/Card/Card.tsx';
+import type { PlantData } from './components/Card/Card.tsx';
 import type { PlantsList } from './components/PlantList/PlantList';
+
+type PlantDataDict = {
+  [plantId: string]: PlantData;
+};
 
 
 
@@ -32,7 +36,7 @@ function App() {
         <div id='topGrid'>
           <NavBox/>
           <CanvasBeet />
-          <Card {...PlantsData[selectedPlantId]}/> 
+          <Card plantData={PlantsData[selectedPlantId]} setSelectedPlantId={setSelectedPlantId}/> 
         </div>
         <PlantList plantList={PlantsList} setSelectedPlantId={setSelectedPlantId}/>
       </div>

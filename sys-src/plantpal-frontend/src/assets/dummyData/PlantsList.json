@@ -1,8 +1,8 @@
 [
-        { "plantID": "2", "plantName": "Tomate", "supportColor": "red" },
-        { "plantID": "1", "plantName": "Erdbeere", "supportColor": "red" },
-        { "plantID": "1", "plantName": "Erdbeere", "supportColor": "red" },
-        { "plantID": "1", "plantName": "Erdbeere", "supportColor": "red" },
-        { "plantID": "1", "plantName": "Erdbeere", "supportColor": "red" },
-        { "plantID": "1", "plantName": "Erdbeere", "supportColor": "red" }
+        { "plantID": "2", "plantName": "Tomate", "good": "1", "neutral": "0", "bad": "0" },
+        { "plantID": "1", "plantName": "Erdbeere", "good": "1", "neutral": "0", "bad": "0" },
+        { "plantID": "1", "plantName": "Erdbeere", "good": "0", "neutral": "1", "bad": "0" },
+        { "plantID": "1", "plantName": "Erdbeere", "good": "0", "neutral": "0", "bad": "1" },
+        { "plantID": "1", "plantName": "Erdbeere", "good": "0", "neutral": "0", "bad": "1" },
+        { "plantID": "1", "plantName": "Erdbeere", "good": "0", "neutral": "0", "bad": "1" }
 ]
