@@ -15,13 +15,13 @@ class Plant(Base):
     neophyt = (Column(Boolean))
     garden_type = Column(Integer)
 
-class garden(Base):
+class Garden(Base):
     __tablename__ = 'garden'
     garden_ID = Column(Integer, primary_key = True, index = True)
     garden_type = Column(String(100), unique = True, nullable=False)
 
 #falls wir tabelle so benutzen wollen
-class mixed_culture (Base):
+class MixedCulture (Base):
     __tablename__ = 'mixed_culture'
     mixed_culture_ID = Column(Integer, primary_key = True, index = True)
     influence = Column(Integer, nullable=False)

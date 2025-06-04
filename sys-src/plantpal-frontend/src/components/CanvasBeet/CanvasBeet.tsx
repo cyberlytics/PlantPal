@@ -50,7 +50,7 @@ const CanvasBeet: React.FC = () => {
 
             <label>
                 Columns:
-                <input type="number" id="input_col" min="1" max="32" defaultValue={5} />
+                <input type="number" id="input_col" min="1" max="32" defaultValue={5}/>
             </label>
 
             <fieldset>
@@ -58,18 +58,23 @@ const CanvasBeet: React.FC = () => {
 
                 <label>
                     Scale X
-                    <input type="number" id="scale_X" min="1" max="32" defaultValue={1} />
+                    <input type="number" id="scale_X" min="1" max="32" defaultValue={1}/>
                 </label>
 
                 <label>
                     Scale Y
-                    <input type="number" id="scale_Y" min="1" max="32" defaultValue={1} />
+                    <input type="number" id="scale_Y" min="1" max="32" defaultValue={1}/>
                 </label>
             </fieldset>
 
             <button id="apply" onClick={resize}>Übernehmen</button>
 
-            <canvas ref ={canvasRef} id="mainCanvas" width="500" height="500"></canvas>
+            <canvas ref={canvasRef} id="mainCanvas" width="500" height="500"></canvas>
+            <button onClick={() => {
+                if (garden) {
+                    garden.plantInSelectedPatch(2); //1^= id_pflanze
+                }
+            }}>Pflanzen</button>
         </div>
     );
 };
