@@ -26,12 +26,7 @@ export const Card: React.FC<CardProps> = ({plantData, setSelectedPlantId}) => {
       <div className="card-container">
         <div className="card-content">
           <h2 className="card-title">{plantData.title}</h2>
-        
-          <div className="card-progress-dots">
-            <span className="dot active"></span>
-            <span className="dot"></span>
-            <span className="dot"></span>
-          </div>
+
           <div className="card-timeline">
             {plantData.timelineMonths.map((month, i) => (
               <div key={i} className="card-timeline-col">
