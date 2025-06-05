@@ -178,8 +178,46 @@ export class Garden{
         this.columns = columns;
     }
 
+    //Export Import JSON
+    public exportToJSON(): string {
+        const gridData = this.content_matrix.map(col =>
+            col.map(plant => plant  ? {
+                id: plant.id,
+                col: plant.col,
+                yStart: plant.y_start,
+                yEnd: plant.y_end
+            }
+            : null
+            ));
+        return JSON.stringify({columns: this.columns, data:gridData});
+    }
+    public importFromJSON(jsonString: string): void {
+        try {
+            const obj = JSON.parse(jsonString);
+            if (!obj.columns || !obj.data) {
+                new Error("Ungültiges Format");
+            }
+            //Übernehmen der Werte
+            this.columns = obj.columns;
+            this.col_size_x = this.canvas.width / this.columns;
+            this.content_matrix = obj.data.map((col: any[]) =>
+                col.map(plantData => {
+                    if (!plantData) return null;
+                    return new Plant(
+                        plantData.id,
+                        plantData.col,
+                        plantData.yStart,
+                        plantData.yEnd
+                    );
+                })
+            );
 
-
+            this.drawGarden();
+        } catch (error) {
+            console.error("Import Fehler:", error);
+            throw error;
+        }
+    }
 
 
 

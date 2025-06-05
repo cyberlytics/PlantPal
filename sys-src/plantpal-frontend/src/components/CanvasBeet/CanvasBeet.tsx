@@ -5,6 +5,7 @@ import "./CanvasBeet.css";
 const CanvasBeet: React.FC = () => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const [garden, setGarden] = useState<Garden | null>(null);
+    const [jsonInput, setJsonInput] = useState<string>("");
 
     //default Anzahl Spalten
     const default_columns: number = 5
@@ -15,6 +16,30 @@ const CanvasBeet: React.FC = () => {
             setGarden(g);
         }
     }, []);
+
+    const importJSON = () => {
+        if (garden) {
+            try {
+                garden.importFromJSON(jsonInput)
+            } catch (error) {
+                alert(error + " Import Fehler");
+            }
+        }
+        /**neues Element(State) garten Erstelen wenn wir des wollen.
+        else {
+
+
+        }
+            */
+    };
+    const exportJSON = () => {
+        if (garden) {
+            const export1 = garden.exportToJSON();
+            setJsonInput(export1);
+        }
+    };
+
+
     const resize = () => {
         //ansonsten fehlermeldung garden possibly null
         if(garden)
@@ -47,7 +72,16 @@ const CanvasBeet: React.FC = () => {
         <div id="canvasBox" className="basicPadding">
             <div id="settings"></div>
             <h3>Settings</h3>
+            <textarea
+                value={jsonInput}
+                onChange={(e) => setJsonInput(e.target.value)}
+                placeholder="JSON hier einfügen oder exportieren"
+            ></textarea>
 
+            <div>
+                <button onClick={importJSON}>Importieren</button>
+                <button onClick={exportJSON}>Exportieren</button>
+            </div>
             <label>
                 Columns:
                 <input type="number" id="input_col" min="1" max="32" defaultValue={5}/>
@@ -74,7 +108,8 @@ const CanvasBeet: React.FC = () => {
                 if (garden) {
                     garden.plantInSelectedPatch(2); //1^= id_pflanze
                 }
-            }}>Pflanzen</button>
+            }}>Pflanzen
+            </button>
         </div>
     );
 };
