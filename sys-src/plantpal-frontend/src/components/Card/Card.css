@@ -125,3 +125,34 @@
   .plant-btn:hover {
     background: #ffe194;
   }
+  @media (max-height: 700px) {
+  .card-container {
+    transform: scale(0.85);
+    transform-origin: top center;
+  }
+}
+@media (max-height: 600px) {
+  .card-container {
+    transform: scale(0.7);
+    transform-origin: top center;
+  }
+}
+
+@media (max-height: 500px) {
+  .card-container {
+    transform: scale(0.6);
+    transform-origin: top center;
+  }
+}
+@media (max-height: 400px) {
+  .card-container {
+    transform: scale(0.5);
+    transform-origin: top center;
+  }
+}
+@media (max-height: 350px) {
+  .card-container {
+    transform: scale(0.4);
+    transform-origin: top center;
+  }
+}
