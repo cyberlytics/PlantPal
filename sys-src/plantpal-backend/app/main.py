@@ -44,7 +44,7 @@ def get_db():
 db_dependency = Annotated[Session, Depends(get_db)]
 
 
-# pip install cryptography, fastapi, sqlalchemy, uvicorn, pymysql
+# pip install cryptography fastapi sqlalchemy uvicorn pymysql
 # cd .\sys-src\plantpal-backend\app\
 # uvicorn main:app --reload
 # browser -> http://localhost:8000/docs
