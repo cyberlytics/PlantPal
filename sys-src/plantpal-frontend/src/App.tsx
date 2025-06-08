@@ -1,3 +1,5 @@
+import axios from 'axios';
+
 import { useState } from 'react'
 import NavBox from "./components/NavBox/NavBox" // NavBox ist "NavBox.tsx" und "NavBox.css" zusammen.
 import { Card } from './components/Card/Card'
@@ -13,7 +15,6 @@ import PlantsDataImport from "./assets/dummyData/PlantsData.json"
 //Types 
 import type { PlantData } from './components/Card/Card.tsx';
 import type { PlantsList } from './components/PlantList/PlantList';
-import axios from 'axios';
 
 type PlantDataDict = {
   [plantId: string]: PlantData;
