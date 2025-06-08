@@ -8,6 +8,10 @@ import db_entities
 import db_functions
 from database import engine, DBSession
 
+#Um CORS richtg zu konfigurieren
+from fastapi.middleware.cors import CORSMiddleware
+
+
 
 # Von Frontend: JSON in dieser Form
 class Neighbours(BaseModel):
@@ -29,6 +33,15 @@ class InfluenceList(BaseModel):
 app = FastAPI()
 db_entities.Base.metadata.create_all(bind=engine)
 
+# Um CORS richtg zu konfigurieren 
+# Muss fürs Deploy richtig konfiguriert werden. 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:8080"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 def get_db():
     db = DBSession()

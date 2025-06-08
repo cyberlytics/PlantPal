@@ -1,7 +1,8 @@
 version: '3.4'
 
 services:
-  sampleproject:
+  frontend:
+    container_name: plantpal-frontend
     image: plantpal-frontend
     build:
       context: .
