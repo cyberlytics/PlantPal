@@ -1,5 +1,5 @@
-cryptography
-fastapi
-sqlalchemy
-uvicorn
-pymysql
+cryptography==45.0.3
+fastapi==0.115.12
+SQLAlchemy==2.0.41
+PyMySQL==1.1.1
+pydantic==2.11.5
