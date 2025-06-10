@@ -1,0 +1,27 @@
+services:
+  backend:
+    dns:
+     - 192.168.178.1
+    hostname: plantpalbackend
+    container_name: plantpalbackend
+    restart: always
+    build: .
+    environment:
+      DB_USER: 'root'
+      DB_PASS: 'AKISszf1rAzf!'
+      DB_DATABASE: 'plantpaldb'
+      DB_HOST: '10.124.124.2'
+      DB_PORT: '3306'
+    ports:
+     - "8000:8000"
+    networks:
+     plantpalnet:
+      ipv4_address: '10.124.124.3'
+
+networks:
+  plantpalnet:
+    driver: bridge
+    ipam:
+     config:
+       - subnet: 10.124.124.0/24
+         gateway: 10.124.124.1
