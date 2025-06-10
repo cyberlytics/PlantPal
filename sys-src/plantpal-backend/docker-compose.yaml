@@ -12,6 +12,7 @@ services:
       DB_DATABASE: 'plantpaldb'
       DB_HOST: '10.124.124.2'
       DB_PORT: '3306'
+      PYTHONPATH: '/code/app'
     ports:
      - "8000:8000"
     networks:
@@ -20,8 +21,5 @@ services:
 
 networks:
   plantpalnet:
-    driver: bridge
-    ipam:
-     config:
-       - subnet: 10.124.124.0/24
-         gateway: 10.124.124.1
+    external: true
+    name: plantpalnet

@@ -11,3 +11,11 @@ services:
       NODE_ENV: production
     ports:
       - 3000:3000
+    networks:
+      plantpalnet:
+        ipv4_address: '10.124.124.4'
+
+networks:
+  plantpalnet:
+    external: true
+    name: plantpalnet

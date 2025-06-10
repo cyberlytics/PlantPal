@@ -19,8 +19,5 @@ services:
 
 networks:
   plantpalnet:
-    driver: bridge
-    ipam:
-     config:
-       - subnet: 10.124.124.0/24
-         gateway: 10.124.124.1
+    external: true
+    name: plantpalnet
