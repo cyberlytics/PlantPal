@@ -37,7 +37,7 @@ db_entities.Base.metadata.create_all(bind=engine)
 # Muss fürs Deploy richtig konfiguriert werden. 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:8080"],
+    allow_origins=["http://10.124.124.4:8080"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
