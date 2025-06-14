@@ -25,5 +25,5 @@ class MixedCulture (Base):
     __tablename__ = 'mixed_culture'
     mixed_culture_ID = Column(Integer, primary_key = True, index = True)
     influence = Column(Integer, nullable=False)
-    influencer_plant_ID = Column(Integer)
-    influenced_plant_ID = Column(Integer)
+    influencer_plant_ID = Column(Integer, index = True)
+    influenced_plant_ID = Column(Integer, index = True)

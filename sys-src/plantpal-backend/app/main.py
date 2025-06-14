@@ -67,24 +67,58 @@ db_dependency = Annotated[Session, Depends(get_db)]
 
 @app.post("/influence", response_model=InfluenceList)
 async def get_influences(input: Neighbours, db: db_dependency):
-    all_plants = db.query(db_entities.Plant).with_entities(db_entities.Plant.plant_ID,
-                                                           db_entities.Plant.plant_name).first()
+    #gleiche influence nicht doppelt checken
+    neighbours = set(input.neighbours_lst)
     # Query all possible Plants:
-    all_plant_IDs = db_functions.get_plant_id(all_plants)
-    # Loop through neighbours TODO
+    all_plants = db.query(db_entities.Plant).with_entities(db_entities.Plant.plant_ID,
+                                                         db_entities.Plant.plant_name).all()
+    # Loop through neighbours
+    #it's quick now yay :3
+    influences = []
+    good = 0
+    influences_lst = db.query(db_entities.MixedCulture).all()
+    for plant in all_plants:
+        for neighbour in neighbours:
+            good = 0
+            found_influence = 0
+            for entry in influences_lst:
+                if entry.influencer_plant_ID == plant.plant_ID and entry.influenced_plant_ID == neighbour:
+                    found_influence = entry.influence
+                    break
+            if found_influence == -1:
+                influence = Influences(
+                    plant_id=plant.plant_ID,
+                    plant_name=plant.plant_name,
+                    good=0,
+                    neutral=0,
+                    bad=1
+                )
+                influences.append(influence)
+                break
+            elif found_influence == 1:
+                good += 1
+        if good > 0:
+            influence = Influences(
+                plant_id=plant.plant_ID,
+                plant_name=plant.plant_name,
+                good=1,
+                neutral=0,
+                bad=0
+            )
+            influences.append(influence)
+        else:
+            influence = Influences(
+                plant_id=plant.plant_ID,
+                plant_name=plant.plant_name,
+                good=0,
+                neutral=1,
+                bad=0
+            )
+            influences.append(influence)
 
 
     # return {"influences_lst" : {"plant_id" : id, "plant_name" : name, "good" : 0, "neutral": 0, "bad" : 1}, {...}}
 
-    influences = []
-    influence = Influences(
-        plant_id=all_plants.plant_ID,
-        plant_name=all_plants.plant_name,
-        good=0,
-        neutral=0,
-        bad=1
-    )
-    influences.append(influence)
     return InfluenceList(
         influences_lst=influences,
     )
