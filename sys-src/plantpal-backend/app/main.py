@@ -67,6 +67,7 @@ db_dependency = Annotated[Session, Depends(get_db)]
 
 @app.post("/influence", response_model=InfluenceList)
 async def get_influences(input: Neighbours, db: db_dependency):
+    #TODO - for me: in Funtkion refaktorieren damits nicht so müllig aussieht
     #gleiche influence nicht doppelt checken
     neighbours = set(input.neighbours_lst)
     # Query all possible Plants:
@@ -115,10 +116,6 @@ async def get_influences(input: Neighbours, db: db_dependency):
                 bad=0
             )
             influences.append(influence)
-
-
-    # return {"influences_lst" : {"plant_id" : id, "plant_name" : name, "good" : 0, "neutral": 0, "bad" : 1}, {...}}
-
     return InfluenceList(
         influences_lst=influences,
     )

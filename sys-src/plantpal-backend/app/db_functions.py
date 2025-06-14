@@ -86,34 +86,3 @@ def get_column_names(dbtable):
 def get_plant_id(all_plants):
     return [plant.plant_ID for plant in all_plants]
 
-
-
-
-#IDEE:
-#Einmal komplette MixCulture holen-> Influenced_ID in Liste -> dann Set (Dupes weg)
-#Für jeden Eintrag in dieser Liste: alle Nachbarn als Influencer_plant query, ergebnis in Liste
-#dann Liste loopen und wenn -1 dann append(bad), insgesammt ein oder mehrfach +1 dann append (good), ansonsten append(neutral)
-#TODO: implementieren damit rückgabe wie vorne, Testen
-
-'''   good = []
-    bad = []
-    neutral = []
-    for influenced_plant_ID in all_plant_IDs:
-        influences = []
-        for neighbour in input.neighbours_lst:
-            influence = db.query(
-                db_entities.MixedCulture).filter(db_entities.MixedCulture.influenced_plant_ID == influenced_plant_ID,
-                                                 db_entities.MixedCulture.influencer_plant_ID == neighbour).first()
-            influences.append(influence.influence)
-        goods = 0
-        for i in influences:
-            if i == -1:
-                bad.append(influenced_plant_ID)
-                break
-            else:
-                if i == 1:
-                    goods += 1
-        if goods > 0:
-            good.append(influenced_plant_ID)
-        else:
-            neutral.append(influenced_plant_ID)'''
