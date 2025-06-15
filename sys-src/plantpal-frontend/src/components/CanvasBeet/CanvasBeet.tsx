@@ -5,7 +5,7 @@ import "./CanvasBeet.css";
 const CanvasBeet: React.FC = () => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const [garden, setGarden] = useState<Garden | null>(null);
-    const [jsonInput, setJsonInput] = useState<string>("");
+    //const [jsonInput, setJsonInput] = useState<string>("");
 
     //default Anzahl Spalten
     const default_columns: number = 5
@@ -17,25 +17,48 @@ const CanvasBeet: React.FC = () => {
         }
     }, []);
 
-    const importJSON = () => {
-        if (garden) {
+    const importJSON = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
             try {
-                garden.importFromJSON(jsonInput)
+                const data = e.target?.result;
+                if (typeof data === "string") {
+                    if (garden) {
+                        garden.importFromJSON(data);
+                    }
+                } else {
+                    alert("Fehler: Datei konnte nicht als Text gelesen werden.");
+                }
             } catch (error) {
-                alert(error + " Import Fehler");
+                alert("Import Fehler: " + error);
             }
-        }
-        /**neues Element(State) garten Erstelen wenn wir des wollen.
-        else {
-
-
-        }
-            */
+        };
+        reader.readAsText(file);
     };
+
     const exportJSON = () => {
         if (garden) {
             const export1 = garden.exportToJSON();
-            setJsonInput(export1);
+            /*
+            wir erstellen einen blob den wir später downlaoden können mittels link
+            wie es funktioniert ist hier gut erklärt:
+            https://www.youtube.com/watch?v=WqBs_msUOXY
+
+            und der code basiert ebenfalls darauf.
+             */
+            const blob = new Blob([export1], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "garden.json";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
         }
     };
 
@@ -72,14 +95,11 @@ const CanvasBeet: React.FC = () => {
         <div id="canvasBox" className="basicPadding">
             <div id="settings"></div>
             <h3>Settings</h3>
-            <textarea
-                value={jsonInput}
-                onChange={(e) => setJsonInput(e.target.value)}
-                placeholder="JSON hier einfügen oder exportieren"
-            ></textarea>
 
             <div>
-                <button onClick={importJSON}>Importieren</button>
+                <label> Garten-JSON Importieren
+                    <input type="file" accept=".json" onChange={importJSON}/>
+                </label>
                 <button onClick={exportJSON}>Exportieren</button>
             </div>
             <label>
