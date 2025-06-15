@@ -6,7 +6,8 @@ export class Garden{
     private ctx: CanvasRenderingContext2D;
 
     private content_matrix: Plant[][];
-    private patch_selected: number | null = null; //da aktuell nur ganze zeilen reicht die col nummer
+    //private patch_selected: number | null = null; //da aktuell nur ganze zeilen reicht die col nummer
+    private clicked_patch: { col: number, row: number } | null = null;
     /**
      * Aufbau Grid Idee
      *
@@ -32,15 +33,18 @@ export class Garden{
     private columns: number;
     private col_size_x: number;
     private defaultWidth: number;
+    private currentTool: string;
 
     constructor(canvas: HTMLCanvasElement, col: number) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d')!;
+        this.currentTool = "default";
         this.columns = col;
         this.defaultWidth = canvas.width;
         //this.ScaleX = 1;
         this.col_size_x = this.defaultWidth / this.columns;
-        this.content_matrix = Array.from({ length: this.columns }, () => []);
+        this.content_matrix = Array.from({ length: this.columns }, (_, colIndex) => {
+            return [new Plant(0, colIndex, 0, 1)];});
         this.canvas.addEventListener("click", this.handleCanvasClick.bind(this));
 
         this.drawGarden()
@@ -56,15 +60,88 @@ export class Garden{
      * 2:= rechte Maustaste
      */
     private handleCanvasClick(event: MouseEvent) {
-        if (event.button === 0) {
-            const rect = this.canvas.getBoundingClientRect();
-            const x = event.clientX - rect.left;
-            this.patch_selected = Math.floor(x / this.col_size_x);
-            this.drawGarden();
+        const rect = this.canvas.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y_normed_clicked = this.roundToTwo((event.clientY - rect.top) / this.canvas.height);
+
+        const clicked_col = Math.floor(x / this.col_size_x);
+        if (this.content_matrix[clicked_col].length > 0) {
+
+          for (let i = 0; i < this.content_matrix[clicked_col].length; i++) {
+              if (this.content_matrix[clicked_col][i].get_yStart() < y_normed_clicked
+                  && this.content_matrix[clicked_col][i].get_yEnd() > y_normed_clicked) {
+
+                  this.clicked_patch = { col: clicked_col, row: i }
+                  break;
+              }
+          }
         }
-        else return
+        else
+        {
+            this.clicked_patch = { col: clicked_col, row: 0 }
+        }
+        if (this.currentTool == "default") {
+            this.handleDefaultClick();
+        }
+        else if (this.currentTool == "delete") {
+            this.handleDeleteClick();
+        }
+        else if (this.currentTool == "add") {
+            this.handleAddClick(y_normed_clicked);
+        }
     }
 
+    private handleDefaultClick() {
+            this.drawGarden();
+        }
+
+
+    private handleDeleteClick() {
+
+        if (!this.clicked_patch) return;
+
+        const { col, row } = this.clicked_patch;
+
+        const columnPlants = this.content_matrix[col];
+        if (!columnPlants || row >= columnPlants.length || columnPlants.length <= 1) return;
+
+        const deletedPlant = columnPlants[row];
+
+        // Entferne Pflanze
+        columnPlants.splice(row, 1);
+
+        // Falls es einen Vorgänger gibt wird dieser erweitert mit dem gelöschten feld
+        if (row > 0 && deletedPlant) {
+            const previousPlant = columnPlants[row -1];
+            if (previousPlant) {
+                previousPlant.set_yStart(deletedPlant.get_yStart());
+            }
+
+        }// === gleichheit // falls es nur einen nachfolger gibt wird dieser vorgezogen
+        else if (row === 0 && columnPlants.length > 0 && deletedPlant) {
+            const nextPlant = columnPlants[0];
+            if (nextPlant) {
+                nextPlant.set_yEnd(deletedPlant.get_yEnd());
+            }
+        }
+
+        this.drawGarden();
+    }
+
+    private handleAddClick(y_normed_click: number) {
+        if (!this.clicked_patch) return;
+
+        const { col, row } = this.clicked_patch;
+        let y_end = this.content_matrix[col][row].get_yEnd();
+        this.content_matrix[col][row].set_yEnd(y_normed_click);
+        const new_plant = new Plant(0, col, y_normed_click, y_end)
+        if (row === 0) {
+            this.content_matrix[col].unshift(new_plant); // vorne einfügen
+        } else {
+            this.content_matrix[col].splice(row, 0, new_plant);
+        }
+        this.drawGarden();
+    }
     /**
      * gesamte zeichenlogik
      *      |
@@ -106,25 +183,37 @@ export class Garden{
     draw_plants()
     {
         if(this.content_matrix) {
-            for (let i = 0; i < this.content_matrix.length; i++) {
-                const plant = this.content_matrix[i][0];
-                if (!plant) continue;
-                const symbol = this.get_plantsymbol(plant.id);
-                const x = plant.col *this.col_size_x + this.col_size_x/2
-                const y = this.canvas.height/2
+            for (let col = 0; col < this.content_matrix.length; col++) {
+                for (let row = 0; row < this.content_matrix[col].length; row++) {
+                    const plant = this.content_matrix[col][row];
+                    if (!plant) continue;
+                    const symbol = this.get_plantsymbol(plant.get_id());
+                    const x = plant.get_col() * this.col_size_x + this.col_size_x / 2
+                    const yStartNorm = plant.get_yStart();
+                    const yEndNorm = plant.get_yEnd();
+                    const y = this.canvas.height * (yStartNorm + yEndNorm) / 2;
 
-                this.ctx.fillStyle = "#000000";
-                this.ctx.font = "32px sans-serif";
-                this.ctx.textAlign = "center";
-                this.ctx.textBaseline = "middle";
-                this.ctx.fillText(symbol, x, y)
+                    this.ctx.fillStyle = "#000000";
+                    this.ctx.font = "32px sans-serif";
+                    this.ctx.textAlign = "center";
+                    this.ctx.textBaseline = "middle";
+                    this.ctx.fillText(symbol, x, y)
+
+                    this.ctx.beginPath();
+                    this.ctx.strokeStyle = "#black";
+                    this.ctx.lineWidth = 2;
+                    this.ctx.moveTo(x + this.col_size_x/2, yEndNorm * this.canvas.height);
+                    this.ctx.lineTo(x - this.col_size_x/2, yEndNorm * this.canvas.height);
+                    this.ctx.stroke();
                 }
+            }
         }
     }
 
 
     //Vorerst hier später db??
     get_plantsymbol(id: number): string {
+        if (id === 0) return "➕"
         if (id === 1) return "🍅";
         if (id === 2) return "🍓";
         if (id === 3) return "🥕";
@@ -134,21 +223,28 @@ export class Garden{
 
     //matrix_update Methoden
     public plantInSelectedPatch(id: number): void {
-        if (this.patch_selected === null) return;
-        const col = this.patch_selected;
-        this.content_matrix[col][0] = new Plant(id, col, 0, 1);
+        if (this.clicked_patch === null) return;
+        const {col, row} = this.clicked_patch;
+        const prev_plant = this.content_matrix[col][row];
+
+        this.content_matrix[col][row] = new Plant(id, col, prev_plant.get_yStart(), prev_plant.get_yEnd());
         this.drawGarden();
     }
 
     private highlight_selected() {
-        if (this.patch_selected === null) return;
+        if (!this.clicked_patch) return;
+        const {col, row} = this.clicked_patch;
+        const plant = this.content_matrix[col][row];
+
+
 
         this.ctx.fillStyle = "rgba(0, 128, 0, 0.2)";
         this.ctx.fillRect(
-            this.patch_selected * this.col_size_x,
-            0,
+            plant.get_col() * this.col_size_x,
+            plant.get_yStart() * this.canvas.height,
             this.col_size_x,
-            this.canvas.height
+            (plant.get_yEnd() -plant.get_yStart()) * this.canvas.height,
+
         );
     }
 
@@ -182,10 +278,10 @@ export class Garden{
     public exportToJSON(): string {
         const gridData = this.content_matrix.map(col =>
             col.map(plant => plant  ? {
-                id: plant.id,
-                col: plant.col,
-                yStart: plant.y_start,
-                yEnd: plant.y_end
+                id: plant.get_id(),
+                col: plant.get_col(),
+                yStart: plant.get_yStart(),
+                yEnd: plant.get_yEnd()
             }
             : null
             ));
@@ -217,6 +313,17 @@ export class Garden{
             console.error("Import Fehler:", error);
             throw error;
         }
+    }
+
+
+    public setCurrentTool(tool: string){
+        this.currentTool = tool;
+
+
+}
+//runden der werte für pflanzenposition zwischen 0-1 form 0.XX
+    public roundToTwo(num: number): number {
+        return Math.round(num * 100) / 100;
     }
 
 
