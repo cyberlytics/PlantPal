@@ -39,6 +39,7 @@ function App() {
   const [PlantsList, setPlantsList] = useState<PlantsList>([]);
   const [selectedPlantData, setSelectedPlantData] = useState<PlantData | null>(null); // Bevor der Server antwortet haben wir hier null.
 
+
   function loadPlantById(plantId: string){
     axios.get(`http://10.124.124.3/idcard/${plantId}`)
     .then(response => {
@@ -49,7 +50,7 @@ function App() {
   }
   
   function loadPlantList() {
-    axios.post("http://10.124.124.3/influence", { neighbours_lst: [1,] })
+    axios.post("http://10.124.124.3/influence", { neighbours_lst: [] })
       .then(response => {
         setPlantsList(response.data.influences_lst);
         console.log("PlantsList:", response.data.influences_lst);
