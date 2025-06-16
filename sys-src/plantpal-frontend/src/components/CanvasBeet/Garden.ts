@@ -232,15 +232,44 @@ export class Garden{
 
 
     //Vorerst hier später db??
+    //Die Emojies hat ChatGPT ausgewählt
+    plantEmojiMap: Record<number, string> = {
+        0:  "➕",
+        1:  "🍆",   // Auberginen
+        2:  "🥦",   // Artischocke (Brokkoli-Emoji als Ersatz)
+        3:  "🌱",   // Buschbohnen
+        5:  "🥬",   // Endivien
+        6:  "🟢",   // Erbsen
+        7:  "🍓",   // Erdbeeren
+        8:  "🌿",   // Fenchel
+        9:  "🥒",   // Gurken
+        10: "🥕",   // Karotten
+        11: "🥔",   // Kartoffel
+        12: "🧄",   // Knoblauch
+        13: "🥬",   // Chinakohl
+        14: "🥦",   // Kohlrabi
+        15: "🥬",   // Kopfsalat
+        16: "🌿",   // Mangold
+        17: "🧅",   // Lauch
+        18: "🥗",   // Feldsalat
+        19: "🌶️",  // Paprika
+        20: "🌿",   // Petersilie
+        21: "🌶️",  // Radieschen
+        22: "🍠",   // Randen (Rote Bete)
+        23: "🥬",   // Schnittsalat
+        24: "🌿",   // Sellerie
+        25: "🌱",   // Spargeln
+        26: "🍃",   // Spinat
+        27: "🌱",   // Stangenbohnen
+        28: "🍅",   // Tomaten
+        29: "🥒",   // Zucchini
+        30: "🧅",   // Riesenzwiebeln
+      };
+      
     get_plantsymbol(id: number): string {
-        if (id === 0) return "➕"
-        if (id === 1) return "🍅";
-        if (id === 2) return "🍓";
-        if (id === 3) return "🥕";
-
-        return "❓";
-    }
-
+        return this.plantEmojiMap[id] ?? "❓";
+      }
+      
     //matrix_update Methoden
     public plantInSelectedPatch(id: number): void {
         if (this.clicked_patch === null) return;

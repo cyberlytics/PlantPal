@@ -4,9 +4,10 @@ import "./CanvasBeet.css";
 
 type CanvasBeetProps = {
     loadPlantList: () => void;
+    selectedPlantId: string;
 };
 
-const CanvasBeet: React.FC<CanvasBeetProps> = ({ loadPlantList }) => {
+const CanvasBeet: React.FC<CanvasBeetProps> = ({ loadPlantList, selectedPlantId }) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const [garden, setGarden] = useState<Garden | null>(null);
     const [tool, setTool] = useState<"default" |"delete" |"add">("default")
@@ -159,7 +160,7 @@ const CanvasBeet: React.FC<CanvasBeetProps> = ({ loadPlantList }) => {
             <canvas ref={canvasRef} id="mainCanvas" width="500" height="500"></canvas>
             <button onClick={() => {
                 if (garden) {
-                    garden.plantInSelectedPatch(2); //1^= id_pflanze
+                    garden.plantInSelectedPatch(Number(selectedPlantId)); //1^= id_pflanze
                 }
             }}>Pflanzen
             </button>
