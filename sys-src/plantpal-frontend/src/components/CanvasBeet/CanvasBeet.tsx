@@ -2,8 +2,11 @@ import React, { useRef, useEffect, useState } from "react";
 import {Garden} from "./Garden.ts";
 import "./CanvasBeet.css";
 
+type CanvasBeetProps = {
+    loadPlantList: () => void;
+};
 
-const CanvasBeet: React.FC = () => {
+const CanvasBeet: React.FC<CanvasBeetProps> = ({ loadPlantList }) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const [garden, setGarden] = useState<Garden | null>(null);
     const [tool, setTool] = useState<"default" |"delete" |"add">("default")
@@ -15,6 +18,7 @@ const CanvasBeet: React.FC = () => {
     useEffect(() => {
         if (canvasRef.current) {
             const g = new Garden(canvasRef.current, default_columns);
+            g.setOnLoadPlantListCallback(loadPlantList);
             setGarden(g);
 
         }

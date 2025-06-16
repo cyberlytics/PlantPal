@@ -8,6 +8,7 @@ export class Garden{
     private content_matrix: Plant[][];
     //private patch_selected: number | null = null; //da aktuell nur ganze zeilen reicht die col nummer
     private clicked_patch: { col: number, row: number } | null = null;
+    private onLoadPlantList?: (list: number[]) => void;
     /**
      * Aufbau Grid Idee
      *
@@ -53,6 +54,11 @@ export class Garden{
 
     }
 
+
+    public setOnLoadPlantListCallback(callback: () => void) {
+        this.onLoadPlantList = callback;
+    }
+
     /**
      * Eventlistener Maus
      * 0:= linke Maustaste
@@ -92,7 +98,21 @@ export class Garden{
     }
 
     private handleDefaultClick() {
-            this.drawGarden();
+        if (!this.clicked_patch) return;
+
+        const { col, row } = this.clicked_patch;
+        const list = this.get_neighbors(col, row)
+        if (this.onLoadPlantList) {
+            this.onLoadPlantList(list);
+        }
+
+
+
+        /*
+        Methodenaufruf loadPlantList aber diese passiert in App.tsx
+        loadplantlist(list)
+         */
+        this.drawGarden();
         }
 
 
@@ -324,6 +344,49 @@ export class Garden{
 //runden der werte für pflanzenposition zwischen 0-1 form 0.XX
     public roundToTwo(num: number): number {
         return Math.round(num * 100) / 100;
+    }
+
+    public get_neighbors(col: number, row: number): number[] {
+        const list: number[] = [];
+
+        const currentPlant = this.content_matrix[col][row];
+        const yStart = currentPlant.get_yStart();
+        const yEnd = currentPlant.get_yEnd();
+
+        // Oben
+        if (row > 0) {
+            list.push(this.content_matrix[col][row - 1].get_id());
+        }
+
+        // Unten
+        if (row + 1 < this.content_matrix[col].length) {
+            list.push(this.content_matrix[col][row + 1].get_id());
+        }
+
+        // Rechts
+        if (col + 1 < this.content_matrix.length) {
+            for (const neighbor of this.content_matrix[col + 1]) {
+                if (this.overlaps(yStart, yEnd, neighbor.get_yStart(), neighbor.get_yEnd())) {
+                    list.push(neighbor.get_id());
+                }
+            }
+        }
+
+        // Links
+        if (col > 0) {
+            for (const neighbor of this.content_matrix[col - 1]) {
+                if (this.overlaps(yStart, yEnd, neighbor.get_yStart(), neighbor.get_yEnd())) {
+                    list.push(neighbor.get_id());
+                }
+            }
+        }
+
+        return list;
+    }
+
+// wird in get_neighbors verwendet
+    private overlaps(start1: number, end1: number, start2: number, end2: number): boolean {
+        return start1 < end2 && start2 < end1;
     }
 
 
