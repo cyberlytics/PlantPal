@@ -9,7 +9,6 @@ import { PlantList } from './components/PlantList/PlantList'
 import './App.css'
 
 //Dummies
-import PlantsListImport from "./assets/dummyData/PlantsList.json"
 import PlantsDataImport from "./assets/dummyData/PlantsData.json" 
 
 //Types 
