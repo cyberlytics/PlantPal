@@ -40,9 +40,16 @@ function App() {
    **/
   const [selectedPlantId, setSelectedPlantId] = useState("1"); 
   const [PlantsList, setPlantsList] = useState<PlantsList>([]);
+  const [selectedPlantData, setSelectedPlantData] = useState<PlantData | null>(null); // Bevor der Server antwortet haben wir hier null.
 
- 
-  const PlantsData: PlantDataDict = PlantsDataImport
+  function loadPlantById(plantId: string){
+    axios.get(`http://10.124.124.3/idcard/${plantId}`)
+    .then(response => {
+      setSelectedPlantData(response.data);
+      console.log("PlantData:", response.data);
+    })
+    .catch(error => console.log(error));
+  }
   
   function loadPlantList() {
     axios.post("http://10.124.124.3/influence", { neighbours_lst: [1,] })
@@ -53,9 +60,15 @@ function App() {
       .catch(error => console.log(error));
   }
 
+
+
   useEffect(() => {
     loadPlantList();
   }, []);
+
+  useEffect(() => {
+    loadPlantById(selectedPlantId);
+  }, [selectedPlantId]);
 
   return (
     <>
@@ -63,7 +76,7 @@ function App() {
         <div id='topGrid'>
           <NavBox/>
           <CanvasBeet />
-          <Card plantData={PlantsData[selectedPlantId]} setSelectedPlantId={setSelectedPlantId}/> 
+          <Card plantData={selectedPlantData}/> 
         </div>
         <PlantList plantList={PlantsList} setSelectedPlantId={setSelectedPlantId}/>
       </div>
