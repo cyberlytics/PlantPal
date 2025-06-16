@@ -9,16 +9,16 @@ import { PlantList } from './components/PlantList/PlantList'
 import './App.css'
 
 //Dummies
-import PlantsDataImport from "./assets/dummyData/PlantsData.json" 
+//import PlantsDataImport from "./assets/dummyData/PlantsData.json"
 
 //Types 
 import type { PlantData } from './components/Card/Card.tsx';
 import type { PlantsList } from './components/PlantList/PlantList';
-
+/* wird aktuell nicht verwendet
 type PlantDataDict = {
   [plantId: string]: PlantData;
 };
-
+*/
 
 
 function App() {
@@ -41,6 +41,7 @@ function App() {
 
 
   function loadPlantById(plantId: string){
+
     axios.get(`http://10.124.124.3/idcard/${plantId}`)
     .then(response => {
       setSelectedPlantData(response.data);
@@ -73,7 +74,7 @@ function App() {
       <div id='layoutGrid'>
         <div id='topGrid'>
           <NavBox/>
-          <CanvasBeet />
+          <CanvasBeet loadPlantList={loadPlantList}/>
           <Card plantData={selectedPlantData}/> 
         </div>
         <PlantList plantList={PlantsList} setSelectedPlantId={setSelectedPlantId}/>
