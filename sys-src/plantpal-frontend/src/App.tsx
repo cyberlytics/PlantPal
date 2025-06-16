@@ -1,4 +1,6 @@
 import axios from 'axios';
+const backendHost = import.meta.env.VITE_API_BASE_URL;
+
 
 import { useState, useEffect } from 'react'
 import NavBox from "./components/NavBox/NavBox" // NavBox ist "NavBox.tsx" und "NavBox.css" zusammen.
@@ -39,7 +41,6 @@ function App() {
   const [PlantsList, setPlantsList] = useState<PlantsList>([]);
   const [selectedPlantData, setSelectedPlantData] = useState<PlantData | null>(null); // Bevor der Server antwortet haben wir hier null.
 
-  const backendHost = "plant-pal-api.duckdns.org"
 
   function loadPlantById(plantId: string){
 
