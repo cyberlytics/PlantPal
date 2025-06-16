@@ -2,8 +2,8 @@ import React from "react";
 import "./PlantList.css";
 
 type Plant = {
-  plantID: string;
-  plantName: string;
+  plant_id: string;
+  plant_name: string;
   good: string;
   neutral: string;
   bad: string;
@@ -32,8 +32,8 @@ export const PlantList: React.FC<PlantsListProbs> = ({plantList,setSelectedPlant
     <div id="plantsListBox" className="basicPadding">
       <div id= "PlantListWrapper">
           {plantList.map((Plant, idx) => (
-              <div className={`btn bg-${getSupportColor(Plant)}`} key={idx} onClick={() => setSelectedPlantId(Plant.plantID)}>
-                  <b>{Plant.plantName}</b>
+              <div className={`btn bg-${getSupportColor(Plant)}`} key={idx} onClick={() => setSelectedPlantId(Plant.plant_id)}>
+                  <b>{Plant.plant_name}</b>
               </div>
           ))}
       </div>
