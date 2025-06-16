@@ -69,7 +69,7 @@ db_dependency = Annotated[Session, Depends(get_db)]
 # browser -> http://localhost:8000/docs
 # browser -> http://localhost:8000/plants
 # browser -> http://localhost:8000/plant/1
-# random comment
+# random comm
 
 @app.post("/influence", response_model=InfluenceList)
 async def get_influences(input: Neighbours, db: db_dependency):
