@@ -26,13 +26,10 @@ function App() {
    * Ich probiere die Pflanzendaten vom Backend zu holen.
    * https://medium.com/@glasshost/how-to-make-http-requests-in-typescript-b82c8b6b3429
    * Damit hier was geht muss natürlich erstmal das Backend wie in Davids main.py beschrieben gestartet werden.
-  */
-
   axios.get("http://10.124.124.3/plants")
     .then(response => {console.log(response.data);})
     .catch(error => {console.log(error);});
-
-
+    */
   
   /** https://react.dev/reference/react/useState
    *  Hier müssen wir eienn Hook benutzen. 
