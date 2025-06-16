@@ -13,6 +13,8 @@ services:
       DB_HOST: '10.124.124.2'
       DB_PORT: '3306'
       PYTHONPATH: '/code/app'
+      CORS_Origin_Host: '10.124.124.4'
+      CORS_Origin_Port: '8080'
     #ports:
     # - "8000:8000"
     networks:
