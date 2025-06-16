@@ -31,10 +31,7 @@ class Influences(BaseModel):
 class InfluenceList(BaseModel):
     influences_lst: list
 
-CORSOriginHost = os.environ['CORS_Origin_Host']
-CORSOriginPort = os.environ['CORS_Origin_Port']
 
-CORSOrigin = "http://{}:{}".format(CORSOriginHost, CORSOriginHost)
 
 app = FastAPI()
 db_entities.Base.metadata.create_all(bind=engine)
@@ -43,7 +40,7 @@ db_entities.Base.metadata.create_all(bind=engine)
 # Muss fürs Deploy richtig konfiguriert werden. 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[CORSOrigin],
+    allow_origins=['*'],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -126,6 +123,24 @@ async def get_influences(input: Neighbours, db: db_dependency):
         influences_lst=influences,
     )
 
+
+
+@app.get("/initialize", status_code=status.HTTP_200_OK)
+async def get_initial_list(db: db_dependency):
+    # Initiale Liste muss nicht nach passenden Nachbarn vergleichen
+    all_plants = db.query(db_entities.Plant).with_entities(db_entities.Plant.plant_ID,
+                                                         db_entities.Plant.plant_name).all()
+    influences = []
+    for plant in all_plants:
+        influence = Influences(
+            plant_id=plant.plant_ID,
+            plant_name=plant.plant_name,
+            good=1,
+            neutral=0,
+            bad=0
+        )
+        influences.append(influence)
+    return influences
 
 @app.get("/plant/{plant_id}", status_code=status.HTTP_200_OK)
 async def read_plant(plant_id: int, db: db_dependency):
