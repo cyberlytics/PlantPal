@@ -2,9 +2,11 @@ import React, { useRef, useEffect, useState } from "react";
 import {Garden} from "./Garden.ts";
 import "./CanvasBeet.css";
 
+
 const CanvasBeet: React.FC = () => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const [garden, setGarden] = useState<Garden | null>(null);
+    const [tool, setTool] = useState<"default" |"delete" |"add">("default")
     //const [jsonInput, setJsonInput] = useState<string>("");
 
     //default Anzahl Spalten
@@ -14,8 +16,15 @@ const CanvasBeet: React.FC = () => {
         if (canvasRef.current) {
             const g = new Garden(canvasRef.current, default_columns);
             setGarden(g);
+
         }
     }, []);
+
+    useEffect(() => {
+        if (garden) {
+            garden.setCurrentTool(tool);
+        }
+    }, [garden, tool]);
 
     const importJSON = (event: React.ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
@@ -101,6 +110,26 @@ const CanvasBeet: React.FC = () => {
                     <input type="file" accept=".json" onChange={importJSON}/>
                 </label>
                 <button onClick={exportJSON}>Exportieren</button>
+            </div>
+            <div>
+                <button
+                    onClick={() => setTool("default")}
+                    style={{fontWeight: tool === "default" ? "bold" : "normal"}}
+                >
+                    Default
+                </button>
+                <button
+                    onClick={() => setTool("add")}
+                    style={{fontWeight: tool === "add" ? "bold" : "normal"}}
+                >
+                    Add
+                </button>
+                <button
+                    onClick={() => setTool("delete")}
+                    style={{fontWeight: tool === "delete" ? "bold" : "normal"}}
+                >
+                    Delete
+                </button>
             </div>
             <label>
                 Columns:
