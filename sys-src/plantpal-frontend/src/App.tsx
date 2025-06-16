@@ -39,10 +39,11 @@ function App() {
   const [PlantsList, setPlantsList] = useState<PlantsList>([]);
   const [selectedPlantData, setSelectedPlantData] = useState<PlantData | null>(null); // Bevor der Server antwortet haben wir hier null.
 
+  const backendHost = "plant-pal-api.duckdns.org"
 
   function loadPlantById(plantId: string){
 
-    axios.get(`http://10.124.124.3/idcard/${plantId}`)
+    axios.get(`http://` + backendHost + `/idcard/${plantId}`)
     .then(response => {
       setSelectedPlantData(response.data);
       console.log("PlantData:", response.data);
@@ -51,7 +52,7 @@ function App() {
   }
   
   function loadPlantList() {
-    axios.post("http://10.124.124.3/influence", { neighbours_lst: [] })
+    axios.post("http://" + backendHost + "/influence", { neighbours_lst: [] })
       .then(response => {
         setPlantsList(response.data.influences_lst);
         console.log("PlantsList:", response.data.influences_lst);

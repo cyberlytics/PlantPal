@@ -11,6 +11,7 @@ from database import engine, DBSession
 #Um CORS richtg zu konfigurieren
 from fastapi.middleware.cors import CORSMiddleware
 import os
+import json
 
 
 
@@ -31,8 +32,7 @@ class Influences(BaseModel):
 class InfluenceList(BaseModel):
     influences_lst: list
 
-
-
+CORSHosts = json.loads(os.environ['CORS_HOSTS'])
 app = FastAPI()
 db_entities.Base.metadata.create_all(bind=engine)
 
@@ -40,7 +40,7 @@ db_entities.Base.metadata.create_all(bind=engine)
 # Muss fürs Deploy richtig konfiguriert werden. 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=['*'],
+    allow_origins=CORSHosts,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
