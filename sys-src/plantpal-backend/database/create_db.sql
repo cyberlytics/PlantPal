@@ -3,10 +3,10 @@ CREATE DATABASE IF NOT EXISTS plantpaldb;
 USE plantpaldb;
 
 -- Create Read-Only User (Service-User)
-CREATE USER 'serviceuser'@'localhost' IDENTIFIED BY 'AUsbHuw1Dz!';
+CREATE USER 'serviceuser'@'%' IDENTIFIED BY 'AUsbHuw1Dz!';
 
 -- Privileges
-GRANT SELECT ON plantpaldb.* TO 'serviceuser'@'localhost';
+GRANT SELECT ON plantpaldb.* TO 'serviceuser'@'%';
 
 -- for admin task use root (pw -> kanboard)
 
