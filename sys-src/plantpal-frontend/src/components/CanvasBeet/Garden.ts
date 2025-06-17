@@ -123,7 +123,11 @@ export class Garden{
         const { col, row } = this.clicked_patch;
 
         const columnPlants = this.content_matrix[col];
-        if (!columnPlants || row >= columnPlants.length || columnPlants.length <= 1) return;
+        if (!columnPlants || row >= columnPlants.length || columnPlants.length <= 1)
+        {
+            console.error("Can't delete pwddadaw");
+            return;
+        }
 
         const deletedPlant = columnPlants[row];
 
@@ -140,9 +144,8 @@ export class Garden{
         }// === gleichheit // falls es nur einen nachfolger gibt wird dieser vorgezogen
         else if (row === 0 && columnPlants.length > 0 && deletedPlant) {
             const nextPlant = columnPlants[0];
-            if (nextPlant) {
-                nextPlant.set_yEnd(deletedPlant.get_yEnd());
-            }
+            nextPlant.set_yEnd(deletedPlant.get_yEnd());
+
         }
 
         this.drawGarden();
@@ -286,6 +289,7 @@ export class Garden{
         const plant = this.content_matrix[col][row];
 
 
+        if(!plant) return;
 
         this.ctx.fillStyle = "rgba(0, 128, 0, 0.2)";
         this.ctx.fillRect(
@@ -308,11 +312,14 @@ export class Garden{
         //resizing vom Array
         if (this.content_matrix.length < this.columns) {
             for (let i = this.content_matrix.length; i < this.columns; i++) {
-                this.content_matrix.push([]);
+                this.content_matrix.push([new Plant(0, i, 0, 1)]);
             }
         }
         else if (this.content_matrix.length > this.columns) {
             this.content_matrix.length = this.columns;
+            if (this.clicked_patch && this.clicked_patch.col >= columns) {
+                this.clicked_patch = null;
+            }
         }
         this.drawGarden();
     }
