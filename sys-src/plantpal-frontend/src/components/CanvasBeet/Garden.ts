@@ -55,8 +55,11 @@ export class Garden{
     }
 
 
-    public setOnLoadPlantListCallback(callback: () => void) {
-        this.onLoadPlantList = callback;
+    public setOnLoadPlantListCallback(callback: (list: number[]) => void) {
+        this.onLoadPlantList = (list: number[]) => {
+            console.log("onLoadPlantList called with:", list);
+            callback(list);
+        };
     }
 
     /**
@@ -71,7 +74,7 @@ export class Garden{
         const y_normed_clicked = this.roundToTwo((event.clientY - rect.top) / this.canvas.height);
 
         const clicked_col = Math.floor(x / this.col_size_x);
-        if (this.content_matrix[clicked_col].length > 0) {
+        if (clicked_col >= 0 && clicked_col < this.content_matrix.length && this.content_matrix[clicked_col].length > 0) {
 
           for (let i = 0; i < this.content_matrix[clicked_col].length; i++) {
               if (this.content_matrix[clicked_col][i].get_yStart() < y_normed_clicked
@@ -121,11 +124,16 @@ export class Garden{
         if (!this.clicked_patch) return;
 
         const { col, row } = this.clicked_patch;
-
         const columnPlants = this.content_matrix[col];
-        if (!columnPlants || row >= columnPlants.length || columnPlants.length <= 1)
+        if (!columnPlants || row >= columnPlants.length)
         {
-            console.error("Can't delete pwddadaw");
+            //keine Änderung wird durchgeführt da entweder eine nicht existente Zelle oder die letzte Zelle gelöscht werden soll was nicht passiert.
+            this.drawGarden()
+            return;
+        }
+        if (columnPlants.length <= 1) {
+            columnPlants[0] = new Plant(0, col, 0, 1);
+            this.drawGarden();
             return;
         }
 
@@ -133,6 +141,8 @@ export class Garden{
 
         // Entferne Pflanze
         columnPlants.splice(row, 1);
+
+
 
         // Falls es einen Vorgänger gibt wird dieser erweitert mit dem gelöschten feld
         if (row > 0 && deletedPlant) {
@@ -384,7 +394,7 @@ export class Garden{
 
     public get_neighbors(col: number, row: number): number[] {
         const list: number[] = [];
-
+        console.log(col)
         const currentPlant = this.content_matrix[col][row];
         const yStart = currentPlant.get_yStart();
         const yEnd = currentPlant.get_yEnd();
