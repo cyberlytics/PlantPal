@@ -1,15 +1,136 @@
-#canvasBox {
+/* Hintergrund für die ganze Seite */
+body {
     background-color: lightgreen;
-    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* canvasBox: runde Ecken, kein Schatten */
+#canvasBox {
+    background-color: transparent; /* Hintergrund über body */
+    border-radius: 22px;
+    padding: 0px 36px;
+    width: 650px;
+    margin: 24px auto 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-
+    animation: fadeInCanvas 0.6s;
 }
 
+/* Animation bleibt unverändert */
+@keyframes fadeInCanvas {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+#canvasBox h3 {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 14px;
+    color: #222;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+#settings {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+#canvasBox > div,
+#canvasBox > label,
+#canvasBox fieldset,
+#canvasBox button,
+#canvasBox input {
+    margin-bottom: 2px;
+}
+
+label {
+    font-size: 1rem;
+    color: #333;
+    margin-right: 8px;
+}
+
+input[type="number"], input[type="file"] {
+    border: 1.5px solid #b7f5df;
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 1rem;
+    margin-left: 4px;
+    margin-right: 12px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+input[type="number"]:focus,
+input[type="file"]:focus {
+    border: 1.5px solid #e6b800;
+}
+
+button {
+    background: #f5d266;
+    border: none;
+    padding: 8px 22px;
+    border-radius: 14px;
+    color: #222;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 7px;
+    transition: background 0.2s;
+}
+button:hover {
+    background: #ffe194;
+}
+
+/* mainCanvas: runde Ecken, kein Schatten */
 #mainCanvas {
-    background-color: aquamarine;
+    background-color: #b7f5df;
+    border-radius: 16px;
+    margin: 24px 0 12px 0;
     max-width: 100%;
     max-height: 100%;
     display: block;
+    border: 2px solid #eee;
 }
+
+fieldset {
+    border: 1.5px solid #b7f5df;
+    border-radius: 10px;
+    padding: 5px 14px 8px 14px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+legend {
+    color: #6b5e2e;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+/* Responsive Layout */
+@media (max-width: 850px) {
+    #canvasBox {
+        width: 95vw;
+        padding: 16px 4vw;
+    }
+    #mainCanvas {
+        width: 90vw !important;
+        height: auto !important;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    #canvasBox {
+        width: 100vw;
+        padding: 10px 2vw;
+    }
+    #mainCanvas {
+        width: 98vw !important;
+    }
+}
+
+
