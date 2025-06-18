@@ -57,7 +57,6 @@ export class Garden{
 
     public setOnLoadPlantListCallback(callback: (list: number[]) => void) {
         this.onLoadPlantList = (list: number[]) => {
-            console.log("onLoadPlantList called with:", list);
             callback(list);
         };
     }
@@ -106,8 +105,11 @@ export class Garden{
         const { col, row } = this.clicked_patch;
         const list = this.get_neighbors(col, row)
         if (this.onLoadPlantList) {
+            //console.log("Nachbarn (IDs):", list);
             this.onLoadPlantList(list);
+
         }
+
 
 
 
@@ -136,14 +138,9 @@ export class Garden{
             this.drawGarden();
             return;
         }
-
         const deletedPlant = columnPlants[row];
-
         // Entferne Pflanze
         columnPlants.splice(row, 1);
-
-
-
         // Falls es einen Vorgänger gibt wird dieser erweitert mit dem gelöschten feld
         if (row > 0 && deletedPlant) {
             const previousPlant = columnPlants[row -1];
@@ -157,7 +154,7 @@ export class Garden{
             nextPlant.set_yEnd(deletedPlant.get_yEnd());
 
         }
-
+        this.clicked_patch = null;
         this.drawGarden();
     }
 
@@ -334,11 +331,6 @@ export class Garden{
         this.drawGarden();
     }
 
-    //Set Methoden
-
-    set_columns(columns: number) {
-        this.columns = columns;
-    }
 
     //Export Import JSON
     public exportToJSON(): string {
@@ -394,7 +386,6 @@ export class Garden{
 
     public get_neighbors(col: number, row: number): number[] {
         const list: number[] = [];
-        console.log(col)
         const currentPlant = this.content_matrix[col][row];
         const yStart = currentPlant.get_yStart();
         const yEnd = currentPlant.get_yEnd();
