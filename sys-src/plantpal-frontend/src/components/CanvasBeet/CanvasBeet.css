@@ -5,7 +5,6 @@ body {
     padding: 0;
 }
 
-/* canvasBox: runde Ecken, kein Schatten */
 #canvasBox {
     background-color: transparent; /* Hintergrund über body */
     border-radius: 22px;
@@ -18,7 +17,6 @@ body {
     animation: fadeInCanvas 0.6s;
 }
 
-/* Animation bleibt unverändert */
 @keyframes fadeInCanvas {
     from { opacity: 0; }
     to   { opacity: 1; }
@@ -85,7 +83,6 @@ button:hover {
     background: #ffe194;
 }
 
-/* mainCanvas: runde Ecken, kein Schatten */
 #mainCanvas {
     background-color: #b7f5df;
     border-radius: 16px;
@@ -110,7 +107,6 @@ legend {
     font-weight: 600;
 }
 
-/* Responsive Layout */
 @media (max-width: 850px) {
     #canvasBox {
         width: 95vw;
