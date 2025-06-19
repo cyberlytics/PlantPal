@@ -2,7 +2,6 @@
 import http.client
 import unittest
 import os
-from unittest import mock
 
 from multiprocessing import Process
 import uvicorn
@@ -28,8 +27,8 @@ def run_server():
         os.environ["DB_PORT"] = '3306'
         os.environ["PYTHONPATH"] = '/code/app'
         os.environ["CORS_HOSTS"] = '["*"]'
-        os.environ["DB_USER"] = 'serviceuser'
-        os.environ["DB_PASS"] = 'AUsbHuw1Dz!'
+        os.environ["DB_USER"] = 'root'
+        os.environ["DB_PASS"] = 'AKISszf1rAzf!'
         from main import app
         uvicorn.run(app, port=8000, host='127.0.0.1')
     except Exception:
@@ -68,5 +67,9 @@ if __name__ == '__main__':
     try:
         unittest.main(exit=False)
     finally:
+        connection = http.client.HTTPConnection("localhost","8000")
+        connection.request("GET", "/metrics")
+        response = connection.getresponse()
+        print(response.read().decode())
         proc.terminate()
         proc.join()

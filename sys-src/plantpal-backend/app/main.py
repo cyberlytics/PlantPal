@@ -10,10 +10,15 @@ from database import engine, DBSession
 
 #Um CORS richtg zu konfigurieren
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import PlainTextResponse
 import os
 import json
 
+from prometheus_client import Counter, generate_latest
 
+db_success = Counter("db_success", "Successful DB accesses")
+db_fail = Counter("db_fail", "Failed DB accesses")
+http_requests_total = Counter("http_requests_total", "Total HTTP Requests", ["method", "endpoint", "status_code"])
 
 
 # Von Frontend: JSON in dieser Form
@@ -50,9 +55,10 @@ def get_db():
     db = DBSession()
     try:
         yield db
+        db_success.inc()
     except:
-        # TODO: Logging
         print("Fehler beim Laden der DB")
+        db_fail.inc()
     finally:
         db.close()
 
@@ -119,6 +125,7 @@ async def get_influences(input: Neighbours, db: db_dependency):
                 bad=0
             )
             influences.append(influence)
+    http_requests_total.labels("GET", "/influence", "200").inc()
     return InfluenceList(
         influences_lst=influences,
     )
@@ -140,6 +147,12 @@ async def get_initial_list(db: db_dependency):
             bad=0
         )
         influences.append(influence)
+    if len(influences)==0:
+        raise HTTPException(status_code=404, detail='No Plants in Database')
+        http_requests_total.labels("GET", "/initialize", "404").inc()
+    else:
+        http_requests_total.labels("GET", "/initialize", "200").inc()
+
     return influences
 
 @app.get("/plant/{plant_id}", status_code=status.HTTP_200_OK)
@@ -147,6 +160,9 @@ async def read_plant(plant_id: int, db: db_dependency):
     plant = db.query(db_entities.Plant).filter(db_entities.Plant.plant_ID == plant_id).first()
     if plant is None:
         raise HTTPException(status_code=404, detail='Plant not found')
+        http_requests_total.labels("GET", "/plant", "404").inc()
+    else:
+        http_requests_total.labels("GET", "/plant", "200").inc()
     return plant
 
 
@@ -155,6 +171,9 @@ async def read_plant(db: db_dependency):
     plants = db.query(db_entities.Plant).all()
     if plants is None:
         raise HTTPException(status_code=404, detail='No Plants in Database')
+        http_requests_total.labels("GET", "/plants", "404").inc()
+    else:
+        http_requests_total.labels("GET", "/plants", "200").inc()
     return plants
 
 
@@ -165,10 +184,18 @@ async def read_plant_id_card(plant_id: int, db: db_dependency):
     attributlst = db_functions.get_column_names(plant)
     if plant is None:
         raise HTTPException(status_code=404, detail='Plant not found')
+        http_requests_total.labels("GET", "/idcard", "404").inc()
+    else:
+        http_requests_total.labels("GET", "/idcard", "200").inc()
     plant_dict = db_functions.to_dict_id(plant, attributlst, garden_type)
     return plant_dict
 
 
 @app.get(path="/test", status_code=status.HTTP_200_OK)
 async def send_ok():
-    return ""
+    http_requests_total.labels("GET", "/test", "200").inc()
+    return "OK"
+
+@app.get("/metrics", status_code=status.HTTP_200_OK)
+async def metrics():
+    return PlainTextResponse(generate_latest().decode("utf-8"))
