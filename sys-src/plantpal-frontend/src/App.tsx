@@ -52,8 +52,9 @@ function App() {
     .catch(error => console.log(error));
   }
   
-  function loadPlantList() {
-    axios.post("http://" + backendHost + "/influence", { neighbours_lst: [] })
+  function loadPlantList(neighbours_lst: number[]) {
+    console.trace("loadPlantList aufgerufen mit:", neighbours_lst);
+    axios.post("http://" + backendHost + "/influence", { neighbours_lst })
       .then(response => {
         setPlantsList(response.data.influences_lst);
         console.log("PlantsList:", response.data.influences_lst);
@@ -64,7 +65,7 @@ function App() {
 
 
   useEffect(() => {
-    loadPlantList();
+    loadPlantList([0,0]);
   }, []);
 
   useEffect(() => {
