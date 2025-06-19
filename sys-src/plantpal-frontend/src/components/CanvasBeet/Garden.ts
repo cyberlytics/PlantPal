@@ -69,8 +69,15 @@ export class Garden{
      */
     private handleCanvasClick(event: MouseEvent) {
         const rect = this.canvas.getBoundingClientRect();
-        const x = event.clientX - rect.left;
-        const y_normed_clicked = this.roundToTwo((event.clientY - rect.top) / this.canvas.height);
+        const x_clicked = event.clientX - rect.left;
+        const y_clicked = event.clientY - rect.top;
+        //rescaling mittels rect um css verschiebung zu korrigieren
+        const mul_x = this.canvas.width / rect.width;
+        const mul_y = this.canvas.height / rect.height;
+
+        const x = x_clicked * mul_x;
+        const y = y_clicked * mul_y;
+        const y_normed_clicked = this.roundToTwo(y / this.canvas.height);
 
         const clicked_col = Math.floor(x / this.col_size_x);
         if (clicked_col >= 0 && clicked_col < this.content_matrix.length && this.content_matrix[clicked_col].length > 0) {
@@ -107,7 +114,6 @@ export class Garden{
         if (this.onLoadPlantList) {
             //console.log("Nachbarn (IDs):", list);
             this.onLoadPlantList(list);
-
         }
 
 

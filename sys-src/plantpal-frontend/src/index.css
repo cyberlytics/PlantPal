@@ -38,6 +38,7 @@ h1 {
   display: inline-block;
   padding: 3px 14px;
   border-radius: 12px;
+  border-style: none;
   color: #fff;
   font-weight: bold;
   font-size: 1rem; 
@@ -51,11 +52,11 @@ h1 {
 
 }
 
-.bg-red { background: #e25757; }
-.bg-green { background: #3b854d; }
+.bg-red { background: var(--red) ; }
+.bg-green { background: var(--green); }
 .bg-blue { background: #4667b1; }
 .bg-gray {background: rgb(101, 101, 101);}
-
+.bg-yellow {background: var(--yellow);}
 .black{
   color: black;
 }
@@ -71,7 +72,10 @@ h1 {
   padding: 0.5rem;
 }
 
-
+.basicGap{
+  display: flex;
+  gap: 0.5rem;
+}
 
 @media (prefers-color-scheme: light) {
   :root {

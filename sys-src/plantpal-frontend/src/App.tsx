@@ -53,7 +53,7 @@ function App() {
   }
   
   function loadPlantList(neighbours_lst: number[]) {
-    console.trace("loadPlantList aufgerufen mit:", neighbours_lst);
+    //console.trace("loadPlantList aufgerufen mit:", neighbours_lst);
     axios.post("http://" + backendHost + "/influence", { neighbours_lst })
       .then(response => {
         setPlantsList(response.data.influences_lst);
@@ -76,7 +76,6 @@ function App() {
     <>
       <div id='layoutGrid'>
         <div id='topGrid'>
-          <NavBox/>
           <CanvasBeet loadPlantList={loadPlantList} selectedPlantId={selectedPlantId}/>
           <Card plantData={selectedPlantData}/> 
         </div>
