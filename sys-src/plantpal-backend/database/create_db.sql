@@ -16,7 +16,6 @@ CREATE TABLE garden (
     garden_ID INT AUTO_INCREMENT PRIMARY KEY,
     garden_type VARCHAR (100) UNIQUE NOT NULL
 );
-
 -- Table: plant
 CREATE TABLE plant (
     plant_ID INT AUTO_INCREMENT PRIMARY KEY,
