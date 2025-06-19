@@ -3,7 +3,7 @@ const backendHost = import.meta.env.VITE_API_BASE_URL;
 
 
 import { useState, useEffect } from 'react'
-import NavBox from "./components/NavBox/NavBox" // NavBox ist "NavBox.tsx" und "NavBox.css" zusammen.
+//import NavBox from "./components/NavBox/NavBox" // NavBox ist "NavBox.tsx" und "NavBox.css" zusammen.
 import { Card } from './components/Card/Card'
 import CanvasBeet from "./components/CanvasBeet/CanvasBeet.tsx";
 import { PlantList } from './components/PlantList/PlantList'
