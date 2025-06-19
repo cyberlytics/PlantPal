@@ -27,8 +27,8 @@ def run_server():
         os.environ["DB_PORT"] = '3306'
         os.environ["PYTHONPATH"] = '/code/app'
         os.environ["CORS_HOSTS"] = '["*"]'
-        os.environ["DB_USER"] = 'root'
-        os.environ["DB_PASS"] = 'AKISszf1rAzf!'
+        os.environ["DB_USER"] = 'serviceuser'
+        os.environ["DB_PASS"] = 'AUsbHuw1Dz!'
         from main import app
         uvicorn.run(app, port=8000, host='127.0.0.1')
     except Exception:
