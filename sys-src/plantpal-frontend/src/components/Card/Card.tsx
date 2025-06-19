@@ -44,7 +44,6 @@ export const Card: React.FC<CardProps> = ({plantData}) => {
           
           
           <div className="card-actions">
-            <button className="plant-btn">Plant</button>
           </div>
         </div>
       </div>

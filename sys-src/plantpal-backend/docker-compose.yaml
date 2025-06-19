@@ -7,8 +7,8 @@ services:
     restart: always
     build: .
     environment:
-      DB_USER: 'root'
-      DB_PASS: 'AKISszf1rAzf!'
+      DB_USER: 'serviceuser'
+      DB_PASS: 'AUsbHuw1Dz!'
       DB_DATABASE: 'plantpaldb'
       DB_HOST: '10.124.124.2'
       DB_PORT: '3306'

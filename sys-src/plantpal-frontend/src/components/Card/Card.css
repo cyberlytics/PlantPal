@@ -125,6 +125,7 @@
   .plant-btn:hover {
     background: #ffe194;
   }
+
   @media (max-height: 700px) {
   .card-container {
     transform: scale(0.85);
