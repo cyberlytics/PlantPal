@@ -42,22 +42,57 @@ class TestLocalFastAPI(unittest.TestCase):
     def test_get_Status_Ok(self):
         connection = http.client.HTTPConnection(self.host, self.port)
         connection.request("GET", "/test")
-        self.assertEqual(connection.getresponse().status, 200)
-        connection.close()
+        try:
+            response = connection.getresponse()
+        finally:
+            self.assertEqual(response.status, 200)
+            connection.close()
 
-    def test_get_plants(self):
+    def test_get_plant(self):
         connection = http.client.HTTPConnection(self.host, self.port)
-        connection.request("GET", "/plants")
-        self.assertEqual(connection.getresponse().status, 200)
-        connection.close()
+        connection.request("GET", "/plant/1")
+        try:
+            response = connection.getresponse()
+        finally:
+            self.assertEqual(response.status, 200)
+            connection.close()
+    def test_get_idcard(self):
+        connection = http.client.HTTPConnection(self.host, self.port)
+        connection.request("GET", "/idcard/1")
+        try:
+            response = connection.getresponse()
+        finally:
+            self.assertEqual(response.status, 200)
+            connection.close()
 
     def test_count_plants_length(self):
         connection = http.client.HTTPConnection(self.host, self.port)
         connection.request("GET", "/plants")
-        response = connection.getresponse()
-        self.assertEqual(response.status, 200)
-        print(len(response.read()))
-        connection.close()
+        try:
+            response = connection.getresponse()
+        finally:
+            self.assertEqual(response.status, 200)
+            print(len(response.read()))
+            connection.close()
+
+    def test_influence_list(self):
+        connection = http.client.HTTPConnection(self.host, self.port)
+        body = '{"neighbours_lst" : [1,2,3,4,5,6,7]}'
+        connection.request("POST", "/influence", body=body)
+        try:
+            response = connection.getresponse()
+        finally:
+            self.assertEqual(response.status, 200)
+            connection.close()
+    def test_count_plants_length(self):
+        connection = http.client.HTTPConnection(self.host, self.port)
+        connection.request("GET", "/initialize")
+        try:
+            response = connection.getresponse()
+        finally:
+            self.assertEqual(response.status, 200)
+            print(len(response.read()))
+            connection.close()
 
 if __name__ == '__main__':
     import multiprocessing
