@@ -106,64 +106,86 @@ const CanvasBeet: React.FC<CanvasBeetProps> = ({ loadPlantList, selectedPlantId 
         }
     };
     return (
+        
         <div id="canvasBox" className="basicPadding">
-            <div id="settings"></div>
-            <h3>Settings</h3>
+            <div id="menu">
+                <h2>Settings</h2>
 
-            <div>
-                <label> Garten-JSON Importieren
-                    <input type="file" accept=".json" onChange={importJSON}/>
-                </label>
-                <button onClick={exportJSON}>Exportieren</button>
+                <div className="menu_feld">
+                    <h3>Garten-Speichern</h3>
+                        <input type="file" accept=".json" onChange={importJSON}/>
+                        <button onClick={exportJSON}>Exportieren</button>
+                </div>
+
+                <div className="menu_feld">
+                    <h3>Beet bearbeiten</h3>
+                    <div className="basicGap">
+                        <button
+                            onClick={() => setTool("default")}
+                            style={{fontWeight: tool === "default" ? "bold" : "normal"}}
+                        >
+                            Default
+                        </button>
+                        <button
+                            onClick={() => setTool("add")}
+                            style={{fontWeight: tool === "add" ? "bold" : "normal"}}
+                        >
+                            Add
+                        </button>
+                        <button
+                            onClick={() => setTool("delete")}
+                            style={{fontWeight: tool === "delete" ? "bold" : "normal"}}
+                        >
+                            Delete
+                        </button>
+                    </div>
+
+                    <label>
+                    Columns:
+                    <input type="number" id="input_col" min="1" max="32" defaultValue={5}/>
+                    </label>
+
+                    <fieldset>
+                        <legend>Ratio</legend>
+
+                        <label>
+                            Scale X
+                            <input type="number" id="scale_X" min="1" max="32" defaultValue={1}/>
+                        </label>
+
+                        <label>
+                            Scale Y
+                            <input type="number" id="scale_Y" min="1" max="32" defaultValue={1}/>
+                        </label>
+                    </fieldset>
+
+                    <button id="apply" onClick={resize}>Übernehmen</button>
+                    
+                </div>
+                
+                
+                <div className="menu_feld">
+                    <h2>Ansähen</h2>
+                    <button className="btn bg-yellow" onClick={() => {
+                        if (garden) {
+                            garden.plantInSelectedPatch(Number(selectedPlantId)); //1^= id_pflanze
+                        }
+                    }}>Pflanzen
+                    </button>
+                </div>
+                
             </div>
-            <div>
-                <button
-                    onClick={() => setTool("default")}
-                    style={{fontWeight: tool === "default" ? "bold" : "normal"}}
-                >
-                    Default
-                </button>
-                <button
-                    onClick={() => setTool("add")}
-                    style={{fontWeight: tool === "add" ? "bold" : "normal"}}
-                >
-                    Add
-                </button>
-                <button
-                    onClick={() => setTool("delete")}
-                    style={{fontWeight: tool === "delete" ? "bold" : "normal"}}
-                >
-                    Delete
-                </button>
+            
+            
+
+           
+            
+            
+            <div id="Beet" className="basicPadding">
+                <canvas ref={canvasRef} id="mainCanvas" width="500" height="500"></canvas>
             </div>
-            <label>
-                Columns:
-                <input type="number" id="input_col" min="1" max="32" defaultValue={5}/>
-            </label>
-
-            <fieldset>
-                <legend>Ratio</legend>
-
-                <label>
-                    Scale X
-                    <input type="number" id="scale_X" min="1" max="32" defaultValue={1}/>
-                </label>
-
-                <label>
-                    Scale Y
-                    <input type="number" id="scale_Y" min="1" max="32" defaultValue={1}/>
-                </label>
-            </fieldset>
-
-            <button id="apply" onClick={resize}>Übernehmen</button>
-
-            <canvas ref={canvasRef} id="mainCanvas" width="500" height="500"></canvas>
-            <button onClick={() => {
-                if (garden) {
-                    garden.plantInSelectedPatch(Number(selectedPlantId)); //1^= id_pflanze
-                }
-            }}>Pflanzen
-            </button>
+            
+            
         </div>
     );
 };
