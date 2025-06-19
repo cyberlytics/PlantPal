@@ -3,9 +3,9 @@ import {Garden} from "./Garden.ts";
 import "./CanvasBeet.css";
 
 type CanvasBeetProps = {
-    loadPlantList: () => void;
+    loadPlantList: (neighbours_lst: number[]) => void;
     selectedPlantId: string;
-};
+  };
 
 const CanvasBeet: React.FC<CanvasBeetProps> = ({ loadPlantList, selectedPlantId }) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
