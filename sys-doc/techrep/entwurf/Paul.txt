@@ -1,0 +1,21 @@
+C. Frontend
+
+The frontend of PlantPal is implemented using React, and to avoid unnecessary overhead, the frontend was styled without any CSS frameworks. 
+The development setup is based on the Vite build tool, allowing for fast bundling and hot reloading during development.
+
+The main interface consists of a dynamically drawn garden bed rendered using the HTML5 <canvas> element.
+User interactions—such as adding or removing fields, selecting plants, or loading/saving garden configurations—are handled via buttons.
+The application provides visual feedback by highlighting compatible, neutral, or incompatible plant neighbors using color codes (green/gray/red).
+
+The component structure follows a modular approach. Core components include:
+- App: main wrapper for the application
+- GardenCanvas: handles the garden drawing
+    - SettingsSidebar: holds the Plant button, allows loading/saving gardens and lets the user switch between add, delete, and select modes
+- PlantsList: displays all available plants and highlights compatibility based on the selected slot in the garden
+- Card: shows information about the currently selected plant 
+
+All persistent data (plant details, influence rules) is retrieved via API calls to the backend. For example, `/idcard/{plant_id}` returns detailed information about a plant, while `/influence` provides the compatibility for neighboring plants.
+
+Currently, the user can create one garden at a time and export it locally as a JSON file. At this stage, there is no server-side storage of user data.
+
+While the frontend is functional, future improvements may include a more responsive layout, drag-and-drop functionality for easier plant placement, more Plants, more Information about each Plant and user authentication for saving data online.
