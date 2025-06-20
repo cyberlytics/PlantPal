@@ -24,24 +24,21 @@ type PlantDataDict = {
 
 
 function App() {
-  /**
-   * Ich probiere die Pflanzendaten vom Backend zu holen.
-   * https://medium.com/@glasshost/how-to-make-http-requests-in-typescript-b82c8b6b3429
-   * Damit hier was geht muss natürlich erstmal das Backend wie in Davids main.py beschrieben gestartet werden.
-  axios.get("http://10.124.124.3/plants")
-    .then(response => {console.log(response.data);})
-    .catch(error => {console.log(error);});
-    */
+
   
   /** https://react.dev/reference/react/useState
    *  Hier müssen wir eienn Hook benutzen. 
-   *  Dann können wir später in der PlantList "selectedPlantId" ändern.
+   *  Dann können wir später in der PlantList "selectedPlantId" mit "" ändern.
+   *  - selectedPlantId: ID der aktuell ausgewählten Pflanze
+   *  - plantsList: Liste aller Pflanzen, und Bewertung der Nachbarschaft.
+   *  - selectedPlantData: Detaildaten zur ausgewählten Pflanze.
    **/
   const [selectedPlantId, setSelectedPlantId] = useState("1"); 
   const [PlantsList, setPlantsList] = useState<PlantsList>([]);
-  const [selectedPlantData, setSelectedPlantData] = useState<PlantData | null>(null); // Bevor der Server antwortet haben wir hier null.
+  const [selectedPlantData, setSelectedPlantData] = useState<PlantData | null>(null); // Bevor der User eine Pflanze auswählt haben wir hier null.
 
 
+  //https://medium.com/@glasshost/how-to-make-http-requests-in-typescript-b82c8b6b3429
   function loadPlantById(plantId: string){
 
     axios.get(`http://` + backendHost + `/idcard/${plantId}`)
@@ -63,11 +60,12 @@ function App() {
   }
 
 
-
+// Wird nur am Anfang beim rendern von App.tsx Aufgerufen. 
   useEffect(() => {
     loadPlantList([0,0]);
   }, []);
 
+// Wird immer aufgerufen wenn sich selectedPlandId ändert.
   useEffect(() => {
     loadPlantById(selectedPlantId);
   }, [selectedPlantId]);

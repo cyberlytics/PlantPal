@@ -57,6 +57,8 @@ h1 {
 .bg-blue { background: #4667b1; }
 .bg-gray {background: rgb(101, 101, 101);}
 .bg-yellow {background: var(--yellow);}
+
+
 .black{
   color: black;
 }
