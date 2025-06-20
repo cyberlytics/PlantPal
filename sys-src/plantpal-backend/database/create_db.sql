@@ -3,7 +3,7 @@ CREATE DATABASE IF NOT EXISTS plantpaldb;
 USE plantpaldb;
 
 -- Create Read-Only User (Service-User)
-CREATE USER 'serviceuser'@'%' IDENTIFIED BY 'AUsbHuw1Dz!';
+CREATE USER 'serviceuser'@'%' IDENTIFIED BY 'password';
 
 -- Privileges
 GRANT SELECT ON plantpaldb.* TO 'serviceuser'@'%';

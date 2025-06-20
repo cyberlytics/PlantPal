@@ -1,0 +1,57 @@
+networks:
+  plantpalnet:
+    driver: bridge
+    ipam:
+     config:
+       - subnet: 10.124.124.0/24
+         gateway: 10.124.124.1
+
+
+services:
+  backend:
+    hostname: plantpalbackend
+    container_name: plantpalbackend
+    restart: always
+    build:
+      context: ./sys-src/plantpal-backend
+    environment:
+      DB_USER: 'serviceuser'
+      DB_PASS: 'password'
+      DB_DATABASE: 'plantpaldb'
+      DB_HOST: '10.124.124.2'
+      DB_PORT: '3306'
+      PYTHONPATH: '/code/app'
+      CORS_HOSTS: '["http://plant-pal.duckdns.org"]'
+    networks:
+     plantpalnet:
+      ipv4_address: '10.124.124.3'
+
+  mysql:
+    hostname: plantpaldb
+    container_name: plantpaldb
+    restart: always
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: 'admin'
+    ports:
+     - "3306:3306"
+    networks:
+     plantpalnet:
+      ipv4_address: '10.124.124.2'
+    volumes:
+     - ./sys-src/plantpal-backend/database/create_db.sql:/docker-entrypoint-initdb.d/dump.sql
+
+  frontend:
+    container_name: plantpal-frontend
+    image: plantpal-frontend
+    build:
+      context: ./sys-src/plantpal-frontend
+      dockerfile: ./Dockerfile
+    env_file: ./sys-src/plantpal-frontend/vite.env
+    environment:
+      NODE_ENV: production
+    ports:
+      - 3000:3000
+    networks:
+      plantpalnet:
+        ipv4_address: '10.124.124.4'
