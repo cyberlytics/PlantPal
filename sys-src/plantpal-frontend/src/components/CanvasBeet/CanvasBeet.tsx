@@ -107,32 +107,32 @@ const CanvasBeet: React.FC<CanvasBeetProps> = ({ loadPlantList, selectedPlantId 
     };
     return (
         
-        <div id="canvasBox" className="basicPadding">
-            <div id="menu">
+        <div id="canvasBox">
+            <div id="menu" className="bg-blue basicPadding">
                 <h2>Settings</h2>
 
                 <div className="menu_feld">
                     <h3>Garten-Speichern</h3>
-                        <input type="file" accept=".json" onChange={importJSON}/>
-                        <button onClick={exportJSON}>Exportieren</button>
+                        <input  type="file" accept=".json" onChange={importJSON}/>
+                        <button className="btn black" onClick={exportJSON}>Exportieren</button>
                 </div>
 
                 <div className="menu_feld">
                     <h3>Beet bearbeiten</h3>
                     <div className="basicGap">
-                        <button
+                        <button className="btn black"
                             onClick={() => setTool("default")}
                             style={{fontWeight: tool === "default" ? "bold" : "normal"}}
                         >
                             Default
                         </button>
-                        <button
+                        <button className="btn black"
                             onClick={() => setTool("add")}
                             style={{fontWeight: tool === "add" ? "bold" : "normal"}}
                         >
                             Add
                         </button>
-                        <button
+                        <button className="btn black"
                             onClick={() => setTool("delete")}
                             style={{fontWeight: tool === "delete" ? "bold" : "normal"}}
                         >
@@ -159,14 +159,14 @@ const CanvasBeet: React.FC<CanvasBeetProps> = ({ loadPlantList, selectedPlantId 
                         </label>
                     </fieldset>
 
-                    <button id="apply" onClick={resize}>Übernehmen</button>
+                    <button className="btn black" id="apply" onClick={resize}>Übernehmen</button>
                     
                 </div>
                 
                 
                 <div className="menu_feld">
                     <h2>Ansähen</h2>
-                    <button className="btn bg-yellow" onClick={() => {
+                    <button id="plant-btn" className="btn bg-yellow black" onClick={() => {
                         if (garden) {
                             garden.plantInSelectedPatch(Number(selectedPlantId)); //1^= id_pflanze
                         }

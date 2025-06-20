@@ -75,7 +75,6 @@ h1 {
 }
 
 .basicGap{
-  display: flex;
   gap: 0.5rem;
 }
 
