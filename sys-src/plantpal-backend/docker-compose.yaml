@@ -8,12 +8,12 @@ services:
     build: .
     environment:
       DB_USER: 'serviceuser'
-      DB_PASS: 'AUsbHuw1Dz!'
+      DB_PASS: 'password!'
       DB_DATABASE: 'plantpaldb'
       DB_HOST: '10.124.124.2'
       DB_PORT: '3306'
       PYTHONPATH: '/code/app'
-      CORS_HOSTS: '["http://davidssynology.duckdns.org","http://localhost:8080","http://plant-pal.duckdns.org"]'
+      CORS_HOSTS: '["http://localhost:8080","http://plant-pal.duckdns.org"]'
     #ports:
     # - "8000:8000"
     networks:

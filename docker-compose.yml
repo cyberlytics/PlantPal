@@ -16,7 +16,7 @@ services:
       context: ./sys-src/plantpal-backend
     environment:
       DB_USER: 'serviceuser'
-      DB_PASS: 'password'
+      DB_PASS: 'password!'
       DB_DATABASE: 'plantpaldb'
       DB_HOST: '10.124.124.2'
       DB_PORT: '3306'
@@ -32,7 +32,7 @@ services:
     restart: always
     image: mysql:latest
     environment:
-      MYSQL_ROOT_PASSWORD: 'admin'
+      MYSQL_ROOT_PASSWORD: 'admin!'
     ports:
      - "3306:3306"
     networks:
