@@ -29,7 +29,7 @@ class Neighbours(BaseModel):
 class Influences(BaseModel):
     plant_id: int
     plant_name: str
-    good: int  # oder besser bool?
+    good: int
     neutral: int
     bad: int
 
@@ -76,77 +76,25 @@ db_dependency = Annotated[Session, Depends(get_db)]
 
 @app.post("/influence", response_model=InfluenceList)
 async def get_influences(input: Neighbours, db: db_dependency):
-    #TODO - for me: in Funtkion refaktorieren damits nicht so müllig aussieht
-    #gleiche influence nicht doppelt checken
-    neighbours = set(input.neighbours_lst)
-    # Query all possible Plants:
-    all_plants = db.query(db_entities.Plant).with_entities(db_entities.Plant.plant_ID,
-                                                         db_entities.Plant.plant_name).all()
-    # Loop through neighbours
-    #it's quick now yay :3
-    influences = []
-    good = 0
-    influences_lst = db.query(db_entities.MixedCulture).all()
-    for plant in all_plants:
-        for neighbour in neighbours:
-            good = 0
-            found_influence = 0
-            for entry in influences_lst:
-                if entry.influencer_plant_ID == plant.plant_ID and entry.influenced_plant_ID == neighbour:
-                    found_influence = entry.influence
-                    break
-            if found_influence == -1:
-                influence = Influences(
-                    plant_id=plant.plant_ID,
-                    plant_name=plant.plant_name,
-                    good=0,
-                    neutral=0,
-                    bad=1
-                )
-                influences.append(influence)
-                break
-            elif found_influence == 1:
-                good += 1
-        if good > 0:
-            influence = Influences(
-                plant_id=plant.plant_ID,
-                plant_name=plant.plant_name,
-                good=1,
-                neutral=0,
-                bad=0
-            )
-            influences.append(influence)
-        else:
-            influence = Influences(
-                plant_id=plant.plant_ID,
-                plant_name=plant.plant_name,
-                good=0,
-                neutral=1,
-                bad=0
-            )
-            influences.append(influence)
+    neighbours_set = set(input.neighbours_lst)
+    all_plants = db.query(db_entities.Plant.plant_ID, db_entities.Plant.plant_name).all()
+    print (all_plants)
+    raw_influences = db.query(db_entities.MixedCulture).all()
+    influence_map = db_functions.get_influence_map(raw_influences)
+    influences_result = [db_functions.get_neighbour_influence(plant_id, plant_name, neighbours_set, influence_map)
+                         for plant_id, plant_name in all_plants]
+    print (influences_result)
+
     http_requests_total.labels("GET", "/influence", "200").inc()
-    return InfluenceList(
-        influences_lst=influences,
-    )
-
-
+    return InfluenceList(influences_lst=influences_result)
 
 @app.get("/initialize", status_code=status.HTTP_200_OK)
 async def get_initial_list(db: db_dependency):
     # Initiale Liste muss nicht nach passenden Nachbarn vergleichen
     all_plants = db.query(db_entities.Plant).with_entities(db_entities.Plant.plant_ID,
                                                          db_entities.Plant.plant_name).all()
-    influences = []
-    for plant in all_plants:
-        influence = Influences(
-            plant_id=plant.plant_ID,
-            plant_name=plant.plant_name,
-            good=1,
-            neutral=0,
-            bad=0
-        )
-        influences.append(influence)
+    influences = [db_functions.create_initial_influence(plant_id=plant.plant_ID,plant_name=plant.plant_name,good=1)
+                  for plant in all_plants]
     if len(influences)==0:
         raise HTTPException(status_code=404, detail='No Plants in Database')
         http_requests_total.labels("GET", "/initialize", "404").inc()
