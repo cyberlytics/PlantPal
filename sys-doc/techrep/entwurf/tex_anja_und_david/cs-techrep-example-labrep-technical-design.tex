@@ -6,6 +6,7 @@
 \addbibresource{embedded.bib}       % its content is declared below, embedded within this tex-file
 \addbibresource{webdev_commons.bib} % includes REST, React, Angular, Vue, Svelte, Docker, AWS-*, Socket.IO, and many more!
 \addbibresource{cpn_all_all.bib}    % includes all previous CyberLytics@OTH-AW technical reports
+\addbibresource{references.bib}
 
 % ======================================================================
 % EDIT THESE:
@@ -119,18 +120,7 @@
 	\maketitle
 	
 	\begin{abstract}
-		TODO
-		This paper demonstrates an example of a technical report in computer science or software engineering, based on the \texttt{cs-techrep} \LaTeX{} class.
-		The example is intended for beginners, e.\,g., undergraduate students.
-		It contains a basic outline template and usually fills it with dummy text, but some sections are describing the intent of the outline template and its sections.
-		Graphic exclamation marks highlight important remarks.
-		%
-		\{\,\faWarning{} The abstract does neither mention a thesis in which context a technical report is written nor an institution or any other organizational aspects.
-		It is a summary of the content of the technical report, thus, usually the objectives and architecture of a piece of software.
-		Do NOT remove the abstract, this section is mandatory.
-		Beginners should consider comparing their self-written abstract with the result of a generative AI that summarizes your content after you have written a nearly stable draft version. However, do not use a verbatim copy to replace your abstract, just use generative AI for inspirational purposes.
-		Do NOT use special characters, symbols, or math in your title or abstract.
-		Do NOT use cites in your abstract.\}
+		Planning a successful vegetable garden involves many factors, including the often-overlooked principle of companion planting. To maximize yield, plants should support rather than compete with each other. However, considering these complex relationships can be time-consuming for hobby gardeners. PlantPal provides a solution by offering an intuitive digital twin of the garden. It helps users visualize which plant combinations are beneficial and which to avoid, enabling them to design more productive and harmonious garden beds. By integrating companion planting guidance directly into the planning process, PlantPal empowers gardeners to create thriving ecosystems with ease.
 	\end{abstract}
 	
 	% A list of IEEE Computer Society appoved keywords can be obtained at
@@ -187,8 +177,54 @@
 	
 	
 	
-	\subsection{Frontend}
-	TODO: FRONTENDTEAM!
+	\section{Frontend}
+	
+	The frontend of \textbf{PlantPal} is implemented using \textbf{React}, and to avoid unnecessary overhead, the frontend was styled without any CSS frameworks. The development setup is based on the \textbf{Vite} build tool, allowing for fast bundling and hot reloading during development.
+	\begin{figure*}[h!]
+		    \centering
+		    \includegraphics[width=0.7\linewidth]{frontend.png}
+		    \caption{Website}
+		    \label{Frontend}
+		    \end{figure*}
+	
+	
+	The main interface consists of a dynamically drawn garden bed rendered using the HTML5 \texttt{<canvas>} element. User interactions such as adding or removing fields, selecting plants, or loading/saving garden configurations are handled via buttons. The application provides visual feedback by highlighting compatible, neutral, or incompatible plant neighbors using color codes (green/gray/red).
+	
+	The component structure follows a modular approach. Core components include:
+	\begin{itemize}
+	    \item \textbf{App}: main wrapper for the application
+	    \item \textbf{GardenCanvas}: handles the garden drawing
+	    \begin{itemize}
+	        \item \textbf{SettingsSidebar}: holds the Plant button, allows loading/saving gardens and lets the user switch between add, delete, and select modes
+	    \end{itemize}
+	    \item \textbf{PlantsList}: displays all available plants and highlights compatibility based on the selected slot in the garden
+	    \item \textbf{Card}: shows information about the currently selected plant
+	\end{itemize}
+	
+	The \textbf{Card} component displays information about the plant that is currently selected by the user. It shows the plant’s name and visualizes the harvest period for each month in a simple timeline with colored markers. This allows users to quickly see in which months the selected plant can be harvested. The layout is designed to be clear and easy to understand, so that important information is directly visible.
+	
+	
+	All persistent data (plant details, influence rules) is retrieved via API calls to the backend. For example, \texttt{/idcard/\{plant\_id\}} returns detailed information about a plant, while \texttt{/influence} provides the compatibility for neighboring plants.
+	
+	Currently, the user can create one garden at a time and export it locally as a JSON file. At this stage, there is no server-side storage of user data.
+	
+	For testing the frontend, we used \textbf{vitest} together with \texttt{@testing-library/react}. This allows us to write fast and reliable tests that simulate user interactions and check if the UI updates as expected. We chose this setup because it is well integrated with React and provides a simple way to test components in isolation or as part of the application.
+	
+	The \textbf{Card} component is tested to make sure that the plant name, the harvest period, and all visual elements are displayed correctly. For the \textbf{CanvasBeet} component, tests cover the presence of all settings, correct reactions to user input, and the export and import functions. The logic in the \textbf{Garden} and \textbf{Plant} modules is also tested with unit tests, checking for example the calculation of neighbors, the update of the garden layout, and the correct handling of plant data. This way, we can be confident that all important parts of the frontend work as intended, even if the code changes later.
+	
+	While the frontend is functional, future improvements may include a more responsive layout, drag-and-drop functionality for easier plant placement, more plants, more information about each plant and user authentication for saving data online.
+
+    \subsection{Virtual Garden \textbar{} Frontend}
+    We developed a visualization of the digital twin of an existing garden bed on the website using the HTML Canvas element. This approach provides significant flexibility in layout representation by avoiding table-based constraints. Users can specify the number of columns and add plant patches of individual sizes within each column via the 'Add' button.
+    \begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\linewidth]{canvas.png}
+    \caption{digital twin}
+    \label{fig:canvas Digital Twin}
+    \end{figure}
+     For an even more realistic replication of an existing vegetable garden, users can rescale the digital twin using the input fields for width and height to match the original dimensions.
+     Additionally, a 'Delete' button allows users to remove plant patches for easy rearrangement of the garden. The canvas data is organized in a two-dimensional array: the first index corresponds to the columns, while the second contains the plants within each respective column.
+     The website supports easy import and export of the garden data through JSON files, allowing users to upload and download garden configurations seamlessly.
 	
 	\subsection{Backend}
 	The backend is built using the \textit{FastAPI} framework in Python, providing a RESTful interface for communication with the frontend. Data is exchanged via standard HTTP methods, enabling seamless integration with the web application.
@@ -225,19 +261,7 @@
 		\includegraphics[width=0.5\textwidth]{db.png}
 		\caption{Databasestructure.}
 		\label{fig:db}
-	\end{figure}
-	
-	
-	\subsection{Optional: Infrastructure and Deployment \textbar{} Distribution Perspective \textbar{} \textquote{Verteilungssicht}}
-	
-	TODO??
-	Provides (1) information about configuration, exact software versions, SBOM, DevOps, Cloud, AWS, and others.
-	Should add (2) security-related considerations or disclaimers.
-	Could include (3) a software bill of materials (SBOM), at least for the major libraries or frameworks.
-	
-	
-	\section{Discussion \textbar{} Evaluation \textbar{} \\ Lessons Learned \textbar{} Impediments}
-	TODO -> Zusammen
+	\end{figure}	
 	
 	\section{Conclusion and Future Work}
 	This project developed an application designed to help users plan their vegetable gardens in advance. Currently, the application includes a database containing information on 30 plants, though this database can be expanded as necessary. Additionally, a web scraper could be implemented to automatically pull updated data from plant databases, such as NaturaDB, ensuring that the stored information remains current.
@@ -247,7 +271,7 @@
 	For long-term garden planning, it is advisable to rotate crops in different fields each year to maintain balanced soil usage. A future feature could include a shifting function that helps users move plants from one field to another, ensuring that plants are not placed in close proximity to those that could negatively affect their growth in the following season.
 	
 	
-	\{\,\faWarning{} You must not leave the bibliography blank. Add appropriate references to your related work.\}
+	
 	
 	%%% Previous TechReps
 	%% INSTRUCTION: Remove the irrelevant ones and cite
@@ -257,31 +281,11 @@
 	%% just regular \cite commands within the mainmatter!)
 	%% This listing is just as a stimulus and reference:
 	\nocite{ModA-TR-2024SS-CCT-TeamGruen-CloudDice}
-	\nocite{ModA-TR-2024SS-BCN-TeamCyan-SkillIssue}
-	\nocite{ModA-TR-2024SS-BCN-TeamGelb-GoalGuru}
-	\nocite{ModA-TR-2024SS-BCN-TeamWeiss-InfluenzaConnect}
-	\nocite{ModA-TR-2024SS-BCN-TeamGruen-NanoVend}
 	\nocite{ModA-TR-2024SS-BCN-TeamRot-StockSentinel}
-	\nocite{ModA-TR-2024SS-WAE-TeamCyan-Connect4IfYouCan}
-	\nocite{ModA-TR-2024SS-WAE-TeamWeiss-Geodingens}
+%	\nocite{ModA-TR-2024SS-WAE-TeamWeiss-Geodingens}
 	\nocite{ModA-TR-2024SS-WAE-TeamGruen-MunchMunch}
-	\nocite{ModA-TR-2023SS-WAE-TeamWeiss-Neunerln}
-	\nocite{ModA-TR-2023SS-BDCC-TeamRot-CompVisPipeline}
-	\nocite{ModA-TR-2023SS-BDCC-TeamBlau-NauticalNonsense}
-	\nocite{ModA-TR-2023SS-BCN-TeamGruen-TorpedoTactics}
-	\nocite{ModA-TR-2023SS-BCN-TeamCyan-Stockbird}
-	\nocite{ModA-TR-2023SS-BCN-TeamBlau-FancyChess}
-	\nocite{ModA-TR-2023WS-SWT-TeamRot-SGDb}
-	\nocite{ModA-TR-2023WS-SWT-TeamGruen-OPCUANetzwerk}
-	\nocite{ModA-TR-2022SS-WAE-TeamWeiss-WoIstMeinGeld}
-	\nocite{ModA-TR-2022SS-BDCC-TeamWeiss-TwitterDash}
-	\nocite{ModA-TR-2022SS-BDCC-TeamRot-Reddiment}
 	\nocite{ModA-TR-2022SS-BDCC-TeamGruen-ExplosionGuy}
-	\nocite{ModA-TR-2022SS-BDCC-TeamCyan-OTHWiki}
-	\nocite{ModA-TR-2022WS-SWT-TeamGruen-Graphvio}
-	\nocite{ModA-TR-2021SS-WAE-TeamWeiss-CovidDashboard}
-	\nocite{ModA-TR-2021SS-WAE-TeamRot-FireForceDefense}
-	\nocite{ModA-TR-2021SS-WAE-TeamGruen-MedPlanner}
+
 	
 	% ======== References =========
 	\sloppy
