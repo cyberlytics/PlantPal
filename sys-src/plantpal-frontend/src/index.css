@@ -57,6 +57,8 @@ h1 {
 .bg-blue { background: #4667b1; }
 .bg-gray {background: rgb(101, 101, 101);}
 .bg-yellow {background: var(--yellow);}
+
+
 .black{
   color: black;
 }
@@ -73,7 +75,6 @@ h1 {
 }
 
 .basicGap{
-  display: flex;
   gap: 0.5rem;
 }
 

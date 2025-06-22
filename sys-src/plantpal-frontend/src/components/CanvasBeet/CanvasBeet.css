@@ -4,18 +4,103 @@
     display: grid;
     grid-template-columns: 1fr 5fr; 
     gap: 0.5rem; 
-
 }
 
-#menu{
+#menu {
     display: flex;
     align-items: flex-start;
     flex-direction: column;
     justify-content: flex-start;
+    gap: 1rem;
+    padding: 1rem 0.5rem 1rem 1rem;
 }
 
-#beet{
+#plant-btn{
+    width: 300px;
+    height: 50px;
+}
 
+.menu_feld {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+#menu h3 {
+    margin-top: 0.5rem;
+    margin-bottom: 0.7rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color:  #222;
+    letter-spacing: 0.5px;
+}
+
+#menu label {
+    font-size: 1rem;
+    color: #222;
+    margin-bottom: 0.2rem;
+    font-weight: 500;
+}
+
+
+#menu input[type="number"], 
+#menu input[type="file"] {
+    border: 1.5px solid var(--yellow);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+    background: #fff;
+    color: #222;
+    outline: none;
+    transition: border 0.2s;
+    font-family: inherit;
+}
+
+#menu input[type="number"]:focus,
+#menu input[type="file"]:focus {
+    border: 1.5px solid var(--green);
+}
+
+#menu button,
+#menu input[type="button"] {
+    margin-bottom: 0.3rem;
+    margin-right: 0.5rem;
+}
+
+.tool-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+.tool-buttons .btn {
+    min-width: 70px;
+    text-align: center;
+    padding: 5px 16px;
+}
+
+.tool-buttons .btn.active,
+.tool-buttons .btn[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px var(--yellow);
+    background-color: var(--yellow);
+    color: #222;
+}
+
+#menu fieldset {
+    border: 1.5px solid var(--yellow);
+    border-radius: 10px;
+    padding: 6px 14px 8px 14px;
+    margin-top: 4px;
+    margin-bottom: 8px;
+    background: rgba(255,255,255,0.12);
+}
+#menu legend {
+    color:  #222;
+    font-size: 1.08rem;
+    font-weight: 600;
+    padding-left: 4px;
+    padding-right: 4px;
 }
 
 #mainCanvas {
@@ -23,11 +108,20 @@
     max-width: 100%;
     max-height: 100%;
     display: block;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 2px solid #eee;
 }
 
-.menu_feld{
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
+@media (max-width: 900px) {
+    #canvasBox {
+        grid-template-columns: 1fr;
+    }
+    #menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 1rem 2rem;
+        padding: 1rem;
+    }
 }
