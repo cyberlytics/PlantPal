@@ -1,0 +1,48 @@
+C. Frontend
+
+The frontend of PlantPal is implemented using React, and to avoid unnecessary overhead, the frontend was styled without any CSS frameworks. 
+The development setup is based on the Vite build tool, allowing for fast bundling and hot reloading during development.
+
+The main interface consists of a dynamically drawn garden bed rendered using the HTML5 <canvas> element.
+User interactions—such as adding or removing fields, selecting plants, or loading/saving garden configurations—are handled via buttons.
+The application provides visual feedback by highlighting compatible, neutral, or incompatible plant neighbors using color codes (green/gray/red).
+
+The component structure follows a modular approach. Core components include:
+- App: main wrapper for the application
+- GardenCanvas: handles the garden drawing
+    - SettingsSidebar: holds the Plant button, allows loading/saving gardens and lets the user switch between add, delete, and select modes
+- PlantsList: displays all available plants and highlights compatibility based on the selected slot in the garden
+- Card: shows information about the currently selected plant 
+
+All persistent data (plant details, influence rules) is retrieved via API calls to the backend. For example, `/idcard/{plant_id}` returns detailed information about a plant, while `/influence` provides the compatibility for neighboring plants.
+
+Currently, the user can create one garden at a time and export it locally as a JSON file. At this stage, there is no server-side storage of user data.
+
+While the frontend is functional, future improvements may include a more responsive layout, drag-and-drop functionality for easier plant placement, more Plants, more Information about each Plant and user authentication for saving data online.
+
+
+
+
+
+
+Abstract
+
+Beim Anlegen eines eigenen Gartens gibt es viele Dinge, auf die man achten muss.
+Um eine bestmögliche Ernte zu garantieren, sollten sich die Mischkulturen gegenseitig unterstützen und nicht miteinander konkurrieren.
+Da dieses Thema recht komplex ist, haben viele Heimgärtner nicht die Zeit, den Aspekt der Mischkulturen in ihre Gartenplanung mit einzubeziehen.
+
+PlantPal ist hier die Lösung:
+Mit PlantPal sieht der Heimgärtner beim Planen seiner Beete sofort, welche Pflanzen voneinander profitieren und welche besser nicht nebeneinander gesät werden sollten.
+So kann er neue, hilfreiche Beziehungen im Garten schaffen und spielerisch leicht seine Aussaat planen.
+
+
+Abstract
+
+Planning a successful vegetable garden involves many factors, including the often-overlooked principle of companion planting. 
+To maximize yield, plants should support rather than compete with each other. However, 
+considering these complex relationships can be time-consuming for hobby gardeners. 
+PlantPal provides a solution by offering an intuitive digital twin of the garden. It helps users visualize 
+which plant combinations are beneficial and which to avoid, enabling them to design more productive and harmonious garden beds. 
+By integrating companion planting guidance directly into the planning process, PlantPal empowers gardeners to create thriving ecosystems with ease.
+
+Index Terms—companion planting, garden planning, digital twin, home gardening, cloud-based application
