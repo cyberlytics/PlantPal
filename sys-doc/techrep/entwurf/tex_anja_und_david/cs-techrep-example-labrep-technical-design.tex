@@ -5,7 +5,9 @@
 \addbibresource{embedded.bib}       % its content is declared below, embedded within this tex-file
 \addbibresource{webdev_commons.bib} % includes REST, React, Angular, Vue, Svelte, Docker, AWS-*, Socket.IO, and many more!
 \addbibresource{cpn_all_all.bib}    % includes all previous CyberLytics@OTH-AW technical reports
-\addbibresource{references.bib}
+
+
+
 
 % ======================================================================
 % EDIT THESE:
@@ -136,7 +138,7 @@
 	
 	
 	\section{Data Acquisition}
-	At this stage, the data was collected manually, primarily using sources such as NaturaDB \cite{ModA-TR-2025SS-SWT-TeamGruen-NaturaDB},  \emph{Meier’s Gemüse-Mischkulturtabelle} \cite{ModA-TR-2025SS-SWT-TeamGruen-MischkulturB}, and, in some cases, corresponding Wikipedia entries for the respective plants.
+	At this stage, the data was collected manually, primarily using sources such as NaturaDB \cite{naturadb},  \emph{Meier’s Gemüse-Mischkulturtabelle} \cite{meier2024}, and, in some cases, corresponding Wikipedia entries for the respective plants.
 	
 	Ideally, this process would be automated in the future through a web scraper for platforms like NaturaDB. Additionally, implementing a method to regularly verify and update the database would help ensure that the information remains accurate and up to date.
 	
@@ -225,7 +227,7 @@
      The website supports easy import and export of the garden data through JSON files, allowing users to upload and download garden configurations seamlessly.
 	
 	\subsection{Backend}
-	The backend is built using the \textit{FastAPI} ~\cite{ModA-TR-2025SS-SWT-TeamGruen-FastAPI} framework in Python, providing a RESTful interface for communication with the frontend. Data is exchanged via standard HTTP methods, enabling seamless integration with the web application.
+	The backend is built using the \textit{FastAPI} \cite{fastapi} framework in Python, providing a RESTful interface for communication with the frontend. Data is exchanged via standard HTTP methods, enabling seamless integration with the web application.
 	
 	To display a plant’s detailed profile (the ID card), the frontend sends a \texttt{GET} request to the endpoint \texttt{/idcard/\{plant\_id\}}. This returns a compiled dataset containing all relevant information about the specified plant, retrieved from the database.
 	
@@ -235,8 +237,8 @@
 	
 	To ensure secure cross-origin communication, CORS middleware is configured in \textit{FastAPI} to allow frontend requests exclusively from \url{http://plant-pal.duckdns.org}, thereby restricting external JavaScript access.
 	
-	Access to the database is handled via SQLAlchemy \cite{ModA-TR-2025SS-SWT-TeamGruen-SQLAlchemy}. For this purpose, the Python classes Plant, Garden, and MixedCulture are defined analogously to the corresponding tables in the database. 
-	The /metrics endpoint provides selected metrics, such as the number of successful and failed database calls, for a Prometheus monitoring system \cite{ModA-TR-2025SS-SWT-TeamGruen-Prometheus}.
+	Access to the database is handled via SQLAlchemy \cite{sqlalchemy}. For this purpose, the Python classes Plant, Garden, and MixedCulture are defined analogously to the corresponding tables in the database. 
+	The /metrics endpoint provides selected metrics, such as the number of successful and failed database calls, for a Prometheus monitoring system \cite{prometheus}.
 	
 	
 	\subsection{Persistence}
@@ -291,4 +293,37 @@
 	% ======== References =========
 	\sloppy
 	\printbibliography[notcategory=selfref]
+
+
+	\begin{thebibliography}{9}
+	
+	\bibitem{fastapi}
+	Sebastián Ramírez,
+	\textit{FastAPI},
+	\url{https://fastapi.tiangolo.com/}, Zugriff am 22. Juni 2025.
+	
+	\bibitem{sqlalchemy}
+	SQLAlchemy Organization,
+	\textit{SQLAlchemy},
+	\url{https://www.sqlalchemy.org/}, Zugriff am 22. Juni 2025.
+	
+	\bibitem{prometheus}
+	Prometheus Authors,
+	\textit{Prometheus Monitoring System},
+	\url{https://prometheus.io/}, Zugriff am 22. Juni 2025.
+	
+	\bibitem{naturadb}
+	NaturaDB,
+	\textit{NaturaDB – Pflanzen und Natur},
+	\url{https://www.naturadb.de/}, Zugriff am 22. Juni 2025.
+	
+	\bibitem{meier2024}
+	Gartencenter Meier,
+	\textit{Meiers Gemüse-Mischkulturentabelle 2024},
+	\url{https://www.gartencenter-meier.ch/cms-wAssets/docs/ratgeber/nutzgarten/meiers-gemuese-mischkulturentabelle-2024.pdf},
+	Zugriff am 22. Juni 2025.
+	
+	\end{thebibliography}
+
+
 \end{document}
