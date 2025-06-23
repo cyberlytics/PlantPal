@@ -1,11 +1,3 @@
-networks:
-  plantpalnet:
-    driver: bridge
-    ipam:
-     config:
-       - subnet: 10.124.124.0/24
-         gateway: 10.124.124.1
-
 services:
   backend:
     hostname: plantpalbackend
@@ -20,9 +12,9 @@ services:
       DB_HOST: '10.124.124.2'
       DB_PORT: '3306'
       PYTHONPATH: '/code/app'
-      CORS_HOSTS: '["http://plant-pal.duckdns.org", "10.124.124.4:8080"]'
+      CORS_HOSTS: '["http://plant-pal.duckdns.org", "http://10.124.124.4:8080", "http://10.124.124.4:3000"]'
     networks:
-     plantpalnet:
+     xyz-2025ss-teamgreen-plantpal_plantpalnet:
       ipv4_address: '10.124.124.3'
 
   mysql:
@@ -35,7 +27,7 @@ services:
     ports:
      - "3306:3306"
     networks:
-     plantpalnet:
+     xyz-2025ss-teamgreen-plantpal_plantpalnet:
       ipv4_address: '10.124.124.2'
     volumes:
      - ./sys-src/plantpal-backend/database/create_db.sql:/docker-entrypoint-initdb.d/dump.sql
@@ -52,5 +44,10 @@ services:
     ports:
       - 3000:3000
     networks:
-      plantpalnet:
+      xyz-2025ss-teamgreen-plantpal_plantpalnet:
         ipv4_address: '10.124.124.4'
+
+networks:
+  xyz-2025ss-teamgreen-plantpal_plantpalnet:
+    external: true
+    name: xyz-2025ss-teamgreen-plantpal_plantpalnet
