@@ -33,6 +33,7 @@ services:
      - ./sys-src/plantpal-backend/database/create_db.sql:/docker-entrypoint-initdb.d/dump.sql
 
   frontend:
+    hostname: plantpal
     container_name: plantpal-frontend
     image: plantpal-frontend
     build:
