@@ -6,7 +6,6 @@ networks:
        - subnet: 10.124.124.0/24
          gateway: 10.124.124.1
 
-
 services:
   backend:
     hostname: plantpalbackend
@@ -21,7 +20,7 @@ services:
       DB_HOST: '10.124.124.2'
       DB_PORT: '3306'
       PYTHONPATH: '/code/app'
-      CORS_HOSTS: '["http://plant-pal.duckdns.org"]'
+      CORS_HOSTS: '["http://plant-pal.duckdns.org", "10.124.124.4:8080"]'
     networks:
      plantpalnet:
       ipv4_address: '10.124.124.3'
