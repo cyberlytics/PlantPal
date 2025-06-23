@@ -7,6 +7,15 @@ This project consists of multiple services that are started via `docker-compose.
 
 ---
 
+## How to Run
+
+- **clone repo**: `git clone https://git.oth-aw.de/51ff/xyz-2025ss-teamgreen-plantpal.git` 
+- **change dir**: `cd xyz-2025ss-teamgreen-plantpal` 
+- **create plantpal Network**: `sudo docker network create --driver=bridge --subnet=10.124.124.0/24 xyz-2025ss-teamgreen-plantpal_plantpalnet` 
+- **build container**: `docker compose build` 
+- **run container**: `docker compose up` 
+- **Access Plantpal under**: http://10.124.124.4:3000
+
 ## 🔧 Important Environment Variables
 
 ### 1. `DB_PASS` (Backend & Database)
@@ -61,3 +70,4 @@ This project consists of multiple services that are started via `docker-compose.
 - **Example**:
   ```env
   VITE_API_BASE_URL=plant-pal-api.duckdns.org
+
