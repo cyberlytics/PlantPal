@@ -1,3 +1,5 @@
+#This file was only used to build the "MixedCulture" Table in the sql-File and is not used otherwise
+
 mat = [
     [0, 0, 0, 0, 0, -1, 0, -1, 0, 0, -1, 0, 1, 0, 1, 0, 1, 0, -1, 1, 1, -1, 0, 1, 0, 1, 0, -1, 0, 0],
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],

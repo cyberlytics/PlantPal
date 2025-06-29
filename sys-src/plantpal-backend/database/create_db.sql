@@ -8,8 +8,6 @@ CREATE USER 'serviceuser'@'%' IDENTIFIED BY 'password!';
 -- Privileges
 GRANT SELECT ON plantpaldb.* TO 'serviceuser'@'%';
 
--- for admin task use root (pw -> kanboard)
-
 -- Table: garden
 
 CREATE TABLE garden (
