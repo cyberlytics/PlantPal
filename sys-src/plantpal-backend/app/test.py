@@ -24,25 +24,9 @@ from db_functions import *
 #
 #
 
-def run_server():
-    try:
-        print("[Server] Starting FastAPI app…")
-        os.environ["DB_DATABASE"] = 'plantpaldb'
-        os.environ["DB_HOST"] = '10.124.124.2'
-        os.environ["DB_PORT"] = '3306'
-        os.environ["PYTHONPATH"] = '/code/app'
-        os.environ["CORS_HOSTS"] = '["*"]'
-        os.environ["DB_USER"] = 'root'
-        os.environ["DB_PASS"] = 'AKISszf1rAzf!'
-        from main import app
-        uvicorn.run(app, port=8000, host='127.0.0.1')
-    except Exception:
-        traceback.print_exc()
-
-
 class TestLocalFastAPI(unittest.TestCase):
-    host = "localhost"
-    port = "8000"
+    host = "plant-pal-api.duckdns.org"
+    port = "80"
 
     def setUp(self):
         # create fake_plants and a fake_garden
@@ -104,9 +88,6 @@ class TestLocalFastAPI(unittest.TestCase):
         self.fake_garden = Garden(garden_ID=1,
                                   garden_type="Freies Beet")
         random.seed(42)
-        # Ergebnis (1, 2): 0, (1, 3): 0, (1, 4): 0, (1, 5): 0, (2, 1): 0, (2, 3): -1, (2, 4): 0, (2, 5): 0,
-        # (3, 1): 0, (3, 2): 0, (3, 4): 0, (3, 5): 0, (4, 1): 0, (4, 2): 1, (4, 3): 0, (4, 5): -1, (5, 1): 0, (
-        # 5, 2): 0, (5, 3): 1, (5, 4): -1
         self.fake_raw_influence = [
             MixedCulture(
                 influencer_plant_ID=i,
@@ -299,17 +280,9 @@ class TestLocalFastAPI(unittest.TestCase):
             print(len(response.read()))
             connection.close()
 
-if __name__ == '__main__':
-    import multiprocessing
-    multiprocessing.freeze_support()
-    proc = Process(target=run_server)
-    proc.start()
-    try:
-        unittest.main(exit=False)
-    finally:
-        connection = http.client.HTTPConnection("localhost","8000")
-        connection.request("GET", "/metrics")
-        response = connection.getresponse()
-        print(response.read().decode())
-        proc.terminate()
-        proc.join()
+
+
+unittest.main(exit=False)
+connection = http.client.HTTPConnection("plant-pal-api.duckdns.org","80")
+connection.request("GET", "/metrics")
+response = connection.getresponse()
